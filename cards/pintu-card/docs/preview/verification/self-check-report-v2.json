@@ -1,0 +1,117 @@
+{
+  "checks": {
+    "twelve_images_all_loaded": true,
+    "default_no_levels_badges_on_3x3": true,
+    "all_tiers_pass": true,
+    "random_pic_30_no_consecutive_dup": true,
+    "random_shuffle_keeps_pic_and_changes_board": true,
+    "entry_never_mistouched": true,
+    "gallery_fallback_ok": true,
+    "bfs_real_click_solve_records_ls": true,
+    "orig_modal_keeps_timer_running": true,
+    "small_card_within_343x300": true,
+    "small_4x4_tile_ge_44": true,
+    "reload_persists_records_badges_progress": true,
+    "badge_toggle_back_on": true,
+    "no_horizontal_overflow_360_320": true
+  },
+  "errors": [],
+  "twelve_image_sizes": [
+    800,
+    800,
+    800,
+    800,
+    800,
+    800,
+    800,
+    800,
+    800,
+    800,
+    800,
+    800
+  ],
+  "initial_metrics_std": {
+    "cardH": 433,
+    "cardW": 370,
+    "boardW": 324,
+    "boardH": 324,
+    "boardTop": 117,
+    "entryBottom": 103,
+    "entryOpacity": "1",
+    "entryDisplay": "flex"
+  },
+  "tier_tests": {
+    "2": {
+      "shuffle_ok": true,
+      "non_adj_ok": true,
+      "adj_moves_ok": true,
+      "timer_started_after_move": true
+    },
+    "3": {
+      "shuffle_ok": true,
+      "non_adj_ok": true,
+      "adj_moves_ok": true,
+      "timer_started_after_move": true
+    },
+    "4": {
+      "shuffle_ok": true,
+      "non_adj_ok": true,
+      "adj_moves_ok": true,
+      "timer_started_after_move": true
+    }
+  },
+  "gallery_test": {
+    "opens_only_via_entry": true,
+    "clean_text": true,
+    "images_loaded": true,
+    "board_preserved_after_close": true
+  },
+  "bfs3_win_test": {
+    "optimal_steps": 5,
+    "final_moves": 5,
+    "final_elapsed_s": 0.69,
+    "wall_s": 0.87,
+    "ls_best": {
+      "2": {
+        "t": null,
+        "s": null
+      },
+      "3": {
+        "t": 692,
+        "s": 5
+      },
+      "4": {
+        "t": null,
+        "s": null
+      }
+    },
+    "overlay_shown": true
+  },
+  "playing_shot_state": {
+    "moves": 11,
+    "elapsed_s": 2.9,
+    "best3": {
+      "t": 692,
+      "s": 5
+    }
+  },
+  "small_metrics": {
+    "cardH": 295,
+    "cardW": 343,
+    "boardW": 202,
+    "boardH": 202,
+    "boardTop": 111,
+    "entryBottom": 98,
+    "entryOpacity": "1",
+    "entryDisplay": "flex"
+  },
+  "small_4x4_tile_width_px": 45.25,
+  "overflow_tests": {
+    "360_std": true,
+    "360_compact": true,
+    "320_std": true,
+    "320_compact": true
+  },
+  "console_error_count": 0,
+  "all_passed": true
+}
