@@ -1,1 +1,0 @@
-@/home/user/Doubao/repos/douyin-interest-cards-staging/cards/huarongdao-card/.editorconfig
