@@ -1,0 +1,1306 @@
+/* eslint-disable tailwind/no-arbitrary-font-size -- 水井棋「青墨鎏金」定制字阶（见 DESIGN.md token 表），统一用 rem 声明以确保 H5/小程序缩放一致。 */
+@import "weapp-tailwindcss";
+@import "@open-dy/vibecoding-sdk-taro/ui/tailwind.css";
+
+/* ============ 水井棋围线对战 · 青墨鎏金主题 ============ */
+
+.sjq-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 4px;
+  background-color: #071f1e;
+  background-image:
+    radial-gradient(120% 52% at 50% 0%, rgba(242, 200, 121, 0.22) 0%, rgba(242, 200, 121, 0) 62%),
+    linear-gradient(180deg, #0c302d 0%, #082422 46%, #051716 100%);
+  color: #fff6e3;
+  overflow-x: clip;
+}
+
+.sjq-nav-gap {
+  flex: none;
+  width: 100%;
+  height: 0.8rem;
+}
+
+.sjq-shell {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 8px;
+}
+
+/* ---- 顶栏 36px：品牌 + 三模式切换（闯关对局换成返回条） ---- */
+.sjq-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+}
+
+.sjq-top-brand {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.sjq-top-title {
+  font-size: 1.2667rem;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffe3a6;
+  text-shadow: 0 2px 12px rgba(242, 200, 121, 0.4), 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.sjq-top-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 7px;
+  border: 1px solid rgba(242, 200, 121, 0.55);
+  border-radius: 999px;
+  background-color: rgba(242, 200, 121, 0.1);
+}
+
+.sjq-top-badge-text {
+  font-size: 0.6667rem;
+  line-height: 14px;
+  letter-spacing: 1px;
+  color: #f2c879;
+}
+
+.sjq-modes {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 214, 148, 0.14);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sjq-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+}
+
+.sjq-mode.is-active {
+  background-image: linear-gradient(180deg, #ffe3a6 0%, #f2c879 100%);
+  box-shadow: 0 3px 10px rgba(242, 200, 121, 0.28);
+}
+
+.sjq-mode-text {
+  font-size: 0.8rem;
+  line-height: 18px;
+  font-weight: 500;
+  color: rgba(255, 246, 230, 0.68);
+}
+
+.sjq-mode-text.is-active {
+  font-weight: 700;
+  color: #10201f;
+}
+
+/* 闯关返回条：‹ 返回 / 第 N 关 · 关名 / 选关 › */
+.sjq-crumb-btn {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 1px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 121, 0.34);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sjq-crumb-arrow {
+  display: flex;
+  align-items: center;
+  transform: rotate(180deg);
+}
+
+.sjq-crumb-text {
+  font-size: 0.8rem;
+  line-height: 18px;
+  font-weight: 500;
+  color: #f2c879;
+}
+
+.sjq-crumb-title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1.0667rem;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #ffe3a6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- 难度条 28px ---- */
+.sjq-diffs {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 28px;
+}
+
+.sjq-diff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 214, 148, 0.16);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.sjq-diff.is-active {
+  border-color: #f2c879;
+  background-color: rgba(242, 200, 121, 0.18);
+  box-shadow: 0 0 10px rgba(242, 200, 121, 0.2);
+}
+
+.sjq-diff-text {
+  font-size: 0.8rem;
+  line-height: 18px;
+  color: rgba(255, 246, 230, 0.66);
+}
+
+.sjq-diff-text.is-active {
+  font-weight: 600;
+  color: #ffe3a6;
+}
+
+/* ---- 进度条 4px（按 LEVELS 段数自适应） ---- */
+.sjq-progress {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  gap: 4px;
+  height: 4px;
+}
+
+.sjq-progress-seg {
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sjq-progress-seg.is-done {
+  background-color: #f2c879;
+}
+
+.sjq-progress-seg.is-next {
+  background-color: rgba(242, 200, 121, 0.45);
+}
+
+/* ---- 对局区 ---- */
+.sjq-game {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 0;
+}
+
+/* ---- 比分条（棋盘外）：人机/双人 40px，闯关 32px ---- */
+.sjq-scorebar {
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+}
+
+.sjq-pbox {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 214, 148, 0.16);
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+.sjq-pbox-p1 {
+  border-color: rgba(255, 122, 69, 0.42);
+  background-color: rgba(255, 122, 69, 0.1);
+}
+
+.sjq-pbox-p2 {
+  border-color: rgba(70, 200, 232, 0.42);
+  background-color: rgba(70, 200, 232, 0.1);
+}
+
+.sjq-pbox-p1.is-active,
+.sjq-pbox-p2.is-active {
+  border-color: #f2c879;
+  box-shadow: 0 0 14px rgba(242, 200, 121, 0.4), inset 0 0 10px rgba(242, 200, 121, 0.12);
+}
+
+.sjq-token {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.sjq-token-p1 {
+  background-color: #ff7a45;
+  box-shadow: 0 0 8px rgba(255, 122, 69, 0.8);
+}
+
+.sjq-token-p2 {
+  background-color: #46c8e8;
+  box-shadow: 0 0 8px rgba(70, 200, 232, 0.8);
+}
+
+.sjq-pbox-name {
+  flex: none;
+  font-size: 0.8rem;
+  line-height: 18px;
+  color: rgba(255, 246, 230, 0.78);
+}
+
+.sjq-pbox-score {
+  flex: none;
+  font-family: "DIN Alternate", "Bahnschrift", sans-serif;
+  font-size: 1.4667rem;
+  line-height: 24px;
+  font-weight: 700;
+  color: #ffe9b8;
+  animation: sjqBump 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sjq-vs {
+  flex: none;
+  font-size: 0.7333rem;
+  line-height: 16px;
+  letter-spacing: 1px;
+  color: rgba(255, 246, 230, 0.4);
+}
+
+.sjq-scorebar-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.7333rem;
+  line-height: 18px;
+  text-align: center;
+  color: rgba(255, 246, 230, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sjq-scorebar.is-compact {
+  height: 32px;
+}
+
+.sjq-scorebar.is-compact .sjq-pbox {
+  height: 28px;
+  padding: 0 10px;
+  gap: 5px;
+}
+
+.sjq-scorebar.is-compact .sjq-pbox-name {
+  font-size: 0.7333rem;
+  line-height: 16px;
+}
+
+.sjq-scorebar.is-compact .sjq-pbox-score {
+  font-size: 1.2rem;
+  line-height: 20px;
+}
+
+.sjq-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  animation: sjqPulse 1.4s ease-in-out infinite;
+}
+
+.sjq-status-dot-p1 {
+  background-color: #ff7a45;
+}
+
+.sjq-status-dot-p2 {
+  background-color: #46c8e8;
+}
+
+.sjq-status-dot-over {
+  background-color: #f2c879;
+}
+
+/* ---- 状态胶囊：贴在棋盘框底边 ---- */
+.sjq-status {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 92%;
+  height: 22px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 121, 0.14);
+  background-color: rgba(0, 0, 0, 0.42);
+}
+
+.sjq-status-text {
+  min-width: 0;
+  font-size: 0.7333rem;
+  line-height: 16px;
+  color: rgba(255, 246, 230, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- 棋盘框：吃掉对局区剩余高度，棋盘在框内水平 + 垂直居中（上下留白对称） ---- */
+.sjq-board-wrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: 6px 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(248, 214, 148, 0.3);
+  background-image: linear-gradient(165deg, #174f4a 0%, #0b3432 55%, #082826 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.1), 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 结算态：浮层铺满棋盘框，保证成就卡 + 两枚 44px 按钮完整可见（扁棋盘也不裁切） */
+.sjq-board-wrap.is-over {
+  justify-content: center;
+  min-height: 288px;
+}
+
+/* 棋盘的实测容器：棋盘盒在其中居中，格边长 = min(容器宽/列数, (容器高−上下留白)/行数) */
+.sjq-board-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sjq-board-box {
+  position: relative;
+  flex: none;
+}
+
+/* 网格比棋盘框大半个格（2n+1 列），用负偏移让最外圈圆点正好压在棋盘框的边线上 */
+.sjq-board {
+  position: absolute;
+  display: grid;
+}
+
+.sjq-cell,
+.sjq-hit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 隐形扩大热区：圆点可点范围约为 2 个网格单元，指尖更好点中 */
+.sjq-hot {
+  position: absolute;
+  left: -46%;
+  top: -46%;
+  width: 192%;
+  height: 192%;
+}
+
+.sjq-dot {
+  position: relative;
+  z-index: 3;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 2px solid rgba(9, 53, 52, 0.9);
+  background-color: #ffe9b8;
+  box-shadow: 0 0 0 1px rgba(248, 214, 148, 0.45), 0 0 8px rgba(255, 233, 184, 0.35);
+}
+
+.sjq-dot.is-target {
+  width: 20px;
+  height: 20px;
+  border-color: #b9772a;
+  background-color: #ffd98a;
+  box-shadow: 0 0 0 3px rgba(242, 200, 121, 0.3), 0 0 12px rgba(255, 217, 138, 0.7);
+  animation: sjqDotPulse 0.9s ease-in-out infinite;
+}
+
+.sjq-dot.is-selected {
+  width: 24px;
+  height: 24px;
+  border-color: #f2c879;
+  background-color: #ffe3a6;
+  box-shadow: 0 0 0 5px rgba(242, 200, 121, 0.32), 0 0 18px rgba(255, 227, 166, 0.9);
+  animation: sjqDotPulse 1s ease-in-out infinite;
+}
+
+.sjq-line {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  border-radius: 999px;
+}
+
+.sjq-hline {
+  width: 200%;
+  height: 4px;
+  background-color: rgba(248, 214, 148, 0.24);
+}
+
+.sjq-vline {
+  width: 4px;
+  height: 200%;
+  background-color: rgba(248, 214, 148, 0.24);
+}
+
+.sjq-hline.is-p1 {
+  height: 8px;
+  background-image: linear-gradient(180deg, #ffb085 0%, #ff7a45 55%, #d9531f 100%);
+}
+
+.sjq-vline.is-p1 {
+  width: 8px;
+  background-image: linear-gradient(90deg, #ffb085 0%, #ff7a45 55%, #d9531f 100%);
+}
+
+.sjq-hline.is-p2 {
+  height: 8px;
+  background-image: linear-gradient(180deg, #9be6f7 0%, #46c8e8 55%, #1a8fb5 100%);
+}
+
+.sjq-vline.is-p2 {
+  width: 8px;
+  background-image: linear-gradient(90deg, #9be6f7 0%, #46c8e8 55%, #1a8fb5 100%);
+}
+
+.sjq-line.is-p1 {
+  box-shadow: 0 0 10px rgba(255, 122, 69, 0.85), 0 0 3px rgba(255, 176, 138, 0.95);
+}
+
+.sjq-line.is-p2 {
+  box-shadow: 0 0 10px rgba(70, 200, 232, 0.85), 0 0 3px rgba(155, 227, 245, 0.95);
+}
+
+.sjq-line.is-fresh {
+  animation: sjqLineIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sjq-vline.is-fresh {
+  animation-name: sjqLineInY;
+}
+
+.sjq-line.is-hint {
+  background-color: #ffe3a6;
+  box-shadow: 0 0 12px rgba(255, 227, 166, 0.95);
+  animation: sjqHint 0.85s ease-in-out infinite;
+}
+
+.sjq-square {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 152%;
+  height: 152%;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.028);
+}
+
+.sjq-square.is-p1 {
+  border: 1px solid rgba(255, 154, 107, 0.72);
+  background-image: linear-gradient(160deg, rgba(255, 154, 107, 0.58) 0%, rgba(232, 90, 42, 0.42) 100%);
+  box-shadow: inset 0 0 10px rgba(255, 196, 160, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.sjq-square.is-p2 {
+  border: 1px solid rgba(127, 224, 242, 0.7);
+  background-image: linear-gradient(160deg, rgba(127, 224, 242, 0.52) 0%, rgba(35, 152, 196, 0.38) 100%);
+  box-shadow: inset 0 0 10px rgba(180, 236, 250, 0.32), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.sjq-square.is-pop {
+  animation: sjqPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sjq-seal {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 246, 230, 0.82);
+  box-shadow: 0 0 6px rgba(255, 246, 230, 0.55);
+}
+
+.sjq-gain {
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  font-family: "DIN Alternate", "Bahnschrift", sans-serif;
+  font-size: 0.9333rem;
+  line-height: 16px;
+  font-weight: 800;
+  color: #fff3c4;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75), 0 0 10px rgba(255, 227, 166, 0.8);
+  animation: sjqGain 0.85s ease-out both;
+}
+
+/* ---- 小井鱼对战气泡 ---- */
+.sjq-talk {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 8px;
+  height: 52px;
+  padding: 0 2px;
+}
+
+.sjq-mascot {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  width: 39px;
+  height: 52px;
+  transform-origin: 50% 100%;
+  animation: sjqBob 2.6s ease-in-out infinite;
+}
+
+.sjq-mascot-img {
+  width: 37px;
+  height: 50px;
+}
+
+.sjq-mascot-think {
+  animation: sjqSway 1s ease-in-out infinite;
+}
+
+.sjq-mascot-happy {
+  animation: sjqJump 0.55s ease-out 2;
+}
+
+.sjq-mascot-cheer {
+  animation: sjqJump 0.5s ease-out infinite;
+}
+
+.sjq-mascot-sad {
+  animation: sjqDroop 1.3s ease-in-out infinite;
+}
+
+.sjq-mascot-taunt {
+  animation: sjqWag 0.8s ease-in-out infinite;
+}
+
+.sjq-bubble {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+  min-height: 40px;
+  margin-bottom: 4px;
+  padding: 7px 14px;
+  border-radius: 16px;
+  border: 1.5px solid #f2c879;
+  background-color: #fff8e8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.sjq-bubble-tail {
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-left: 1.5px solid #f2c879;
+  border-bottom: 1.5px solid #f2c879;
+  border-radius: 2px;
+  background-color: #fff8e8;
+  transform: rotate(45deg);
+}
+
+.sjq-bubble-text {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.8667rem;
+  line-height: 18px;
+  font-weight: 600;
+  color: #14251f;
+  animation: sjqBubbleIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ---- 结算遮罩 ---- */
+.sjq-result {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 0;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 214, 148, 0.35);
+  background-color: rgba(5, 22, 21, 0.95);
+  z-index: 6;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  overflow-x: hidden;
+  overflow-y: auto;
+  animation: sjqFadeIn 0.25s ease-out both;
+}
+
+/* 结算浮层子项一律不参与 flex 压缩：内容多时滚动而不是把按钮压扁 */
+.sjq-result > * {
+  flex-shrink: 0;
+}
+
+.sjq-result.is-win {
+  border-color: rgba(242, 200, 121, 0.7);
+  box-shadow: 0 0 0 1px rgba(242, 200, 121, 0.28), 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(242, 200, 121, 0.24);
+  animation: sjqFadeIn 0.25s ease-out both, sjqWinGlow 1.8s ease-in-out infinite;
+}
+
+/* 通关礼花 */
+.sjq-confetti {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sjq-confetti-bit {
+  position: absolute;
+  top: -16px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: sjqConfetti 1.8s ease-in both;
+}
+
+/* 通关成就奖章 */
+.sjq-achv {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 88%;
+  margin-bottom: 2px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(242, 200, 121, 0.72);
+  background-image: linear-gradient(180deg, rgba(242, 200, 121, 0.24) 0%, rgba(242, 200, 121, 0.08) 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  animation: sjqAchvIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s both;
+}
+
+.sjq-achv-medal {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-image: linear-gradient(180deg, #ffe9b8 0%, #f2c879 60%, #c99a4b 100%);
+  box-shadow: 0 0 12px rgba(242, 200, 121, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  animation: sjqMedalPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s both;
+}
+
+.sjq-achv-info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sjq-achv-kicker {
+  font-size: 0.6667rem;
+  line-height: 14px;
+  letter-spacing: 1px;
+  color: #f2c879;
+}
+
+.sjq-achv-name {
+  font-size: 0.9333rem;
+  line-height: 19px;
+  font-weight: 700;
+  color: #ffe9b8;
+}
+
+.sjq-achv-bonus {
+  flex: none;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 200, 232, 0.55);
+  background-color: rgba(70, 200, 232, 0.18);
+  font-size: 0.6667rem;
+  line-height: 14px;
+  font-weight: 600;
+  color: #9be6f7;
+}
+
+.sjq-result-kicker {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7333rem;
+  line-height: 16px;
+  letter-spacing: 2px;
+  color: rgba(255, 246, 230, 0.56);
+}
+
+.sjq-result-title {
+  position: relative;
+  z-index: 1;
+  animation: sjqTitlePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  font-size: 1.6rem;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffe3a6;
+  text-shadow: 0 2px 16px rgba(242, 200, 121, 0.55);
+}
+
+.sjq-result-score {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 6px;
+  font-family: "DIN Alternate", "Bahnschrift", sans-serif;
+  font-size: 0.9333rem;
+  line-height: 20px;
+  color: rgba(255, 246, 230, 0.86);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.sjq-result-final {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 121, 0.55);
+  background-color: rgba(242, 200, 121, 0.12);
+  font-size: 0.64rem;
+  line-height: 16px;
+  color: #ffe3a6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sjq-result-primary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-width: 168px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background-image: linear-gradient(180deg, #ffe3a6 0%, #f2c879 100%);
+  box-shadow: 0 6px 16px rgba(242, 200, 121, 0.3);
+}
+
+.sjq-result-primary-text {
+  font-size: 1rem;
+  line-height: 20px;
+  font-weight: 700;
+  color: #10201f;
+}
+
+.sjq-result-ghost {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 168px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 200, 121, 0.5);
+  background-color: rgba(242, 200, 121, 0.08);
+}
+
+.sjq-result-ghost-text {
+  font-size: 1rem;
+  line-height: 20px;
+  font-weight: 600;
+  color: #f2c879;
+}
+
+/* ---- 操作三键 ---- */
+.sjq-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: row;
+  gap: 8px;
+  height: 44px;
+}
+
+.sjq-action {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid rgba(248, 214, 148, 0.16);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sjq-action.is-disabled {
+  opacity: 0.42;
+}
+
+.sjq-action-primary {
+  border-color: #f2c879;
+  background-image: linear-gradient(180deg, #ffe3a6 0%, #f2c879 100%);
+  box-shadow: 0 4px 12px rgba(242, 200, 121, 0.24);
+}
+
+.sjq-action-text {
+  font-size: 0.9333rem;
+  line-height: 20px;
+  font-weight: 500;
+  color: #ffe3a6;
+}
+
+.sjq-action-text-primary {
+  font-weight: 700;
+  color: #10201f;
+}
+
+.sjq-tip {
+  display: block;
+  flex: none;
+  height: 16px;
+  padding: 0;
+  font-size: 0.7333rem;
+  line-height: 16px;
+  text-align: center;
+  color: rgba(255, 246, 230, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- 闯关选关 ---- */
+.sjq-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sjq-levels-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.sjq-levels-title {
+  font-size: 1.2rem;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffe3a6;
+}
+
+.sjq-levels-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 18px;
+  color: rgba(255, 246, 230, 0.56);
+}
+
+.sjq-level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sjq-level {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(248, 214, 148, 0.16);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sjq-level.is-current {
+  border-color: #f2c879;
+  background-color: rgba(242, 200, 121, 0.12);
+  box-shadow: 0 0 16px rgba(242, 200, 121, 0.18);
+}
+
+.sjq-level.is-done {
+  border-color: rgba(242, 200, 121, 0.4);
+}
+
+.sjq-level.is-locked {
+  opacity: 0.45;
+}
+
+.sjq-level-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+}
+
+.sjq-level-no {
+  font-family: "DIN Alternate", "Bahnschrift", sans-serif;
+  font-size: 1.3333rem;
+  line-height: 22px;
+  font-weight: 700;
+  color: #ffe3a6;
+}
+
+.sjq-level-diff {
+  font-size: 0.6667rem;
+  line-height: 14px;
+  letter-spacing: 1px;
+  color: #f2c879;
+}
+
+.sjq-level-name {
+  font-size: 1rem;
+  line-height: 21px;
+  font-weight: 600;
+  color: #fff6e3;
+}
+
+.sjq-level-meta {
+  font-size: 0.7333rem;
+  line-height: 16px;
+  color: rgba(255, 246, 230, 0.52);
+}
+
+.sjq-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 214, 148, 0.24);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.sjq-back-text {
+  font-size: 0.9333rem;
+  line-height: 20px;
+  color: rgba(255, 246, 230, 0.8);
+}
+
+/* ---- 动效（只动 transform / opacity） ---- */
+@keyframes sjqPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sjqDotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes sjqHint {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sjqPop {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sjqFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* ---- 小井鱼与落子反馈动效 ---- */
+@keyframes sjqBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sjqSway {
+  0%,
+  100% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(3px) rotate(2deg);
+  }
+}
+
+@keyframes sjqJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-9px) scale(1.06);
+  }
+  70% {
+    transform: translateY(0) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sjqDroop {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(1px);
+  }
+  50% {
+    transform: rotate(-1deg) translateY(0);
+  }
+}
+
+@keyframes sjqWag {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes sjqBubbleIn {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sjqLineIn {
+  0% {
+    transform: scaleX(0.15);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sjqLineInY {
+  0% {
+    transform: scaleY(0.15);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sjqGain {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.95);
+  }
+}
+
+@keyframes sjqBump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* ---- 通关特效 ---- */
+@keyframes sjqWinGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(242, 200, 121, 0.28), 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(242, 200, 121, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(242, 200, 121, 0.45), 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 34px rgba(242, 200, 121, 0.38);
+  }
+}
+
+@keyframes sjqConfetti {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(300px) rotate(560deg);
+  }
+}
+
+@keyframes sjqAchvIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sjqMedalPop {
+  0% {
+    transform: scale(0.4) rotate(-18deg);
+  }
+  60% {
+    transform: scale(1.16) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sjqTitlePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
