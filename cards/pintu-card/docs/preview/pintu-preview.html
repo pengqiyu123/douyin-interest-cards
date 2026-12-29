@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>萌宠滑块拼图 · 单层速玩卡预览</title>
+<style>
+  :root {
+    --card-bg: #FFF9F0; --panel: #FFFDF9; --ink: #4E3527; --muted: #8C6D58; --peach: #FF9E6D; --peach-deep: #E37C4E;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #F6EEE2; color: var(--ink); font-family: "PingFang SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif; overflow-x: hidden; }
+  body { min-height: 100vh; background-image: radial-gradient(circle at 15% 12%, rgba(255,181,133,.22), transparent 32%), radial-gradient(circle at 88% 80%, rgba(135,199,155,.2), transparent 34%); }
+  .stage-wrap { max-width: 960px; margin: 0 auto; padding: 24px 12px 36px; display: flex; align-items: flex-start; justify-content: center; gap: 34px; }
+
+  .feed-shell { background: linear-gradient(180deg,#FFF8EE,#F5E5D0); border-radius: 28px; border: 1.5px solid #EAD4BA; padding: 11px 14px 15px; box-shadow: 0 16px 36px rgba(120,80,40,.12); width: 400px; max-width: 100%; position: relative; flex-shrink: 0; }
+  .host-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 9px; }
+  .host-title { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: #5B4636; }
+  .host-avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg,#FFB892,#FF9E6D); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; }
+  .host-pill { font-size: 10.5px; font-weight: 700; color: #8A6E58; background: rgba(255,255,255,.8); padding: 3px 9px; border-radius: 12px; }
+
+  /* ===== 单层速玩卡（标准档 370×442） ===== */
+  .pintu-card { background: var(--card-bg); border: 1.5px solid #EAD7BE; border-radius: 12px; padding: 9px 11px 10px; width: 370px; max-width: 100%; margin: 0 auto; position: relative; }
+  .status-top { display: flex; align-items: center; justify-content: space-between; height: 28px; gap: 6px; }
+  .st-left { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; min-width: 0; }
+  .timer-steps { flex-shrink: 0; font-weight: 900; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .timer-steps .t { color: #4E3527; }
+  .timer-steps .sep { color: #D2BFA9; margin: 0 2px; font-weight: 700; }
+  .best-inline { flex-shrink: 0; font-size: 10px; color: #9A7B63; font-weight: 700; white-space: nowrap; }
+  .best-inline b { color: #7C5A40; font-weight: 800; }
+  .st-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .mini-chip { height: 22px; border-radius: 11px; border: 1px solid #EFE0CB; background: #FFFDF9; color: #8C6D58; font-size: 9.5px; font-weight: 800; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .mini-chip.badge-off { color: #B5A08B; background: #F4EDE2; }
+  .icon-chip { width: 24px; height: 22px; padding: 0; border-radius: 8px; border: 1px solid #EFE0CB; background: #FFFDF9; color: #8C6D58; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .icon-chip svg { width: 13px; height: 13px; display: block; }
+  /* 唯一极隐蔽落地页入口：右上角低饱和「画廊」小胶囊，真实尺寸/真实可见/opacity:1，距棋盘顶 ≥10px */
+  .entry-tiny { width: 34px; height: 20px; margin-left: 4px; padding: 0; border: 1px solid #E9DCC9; border-radius: 10px; background: #FAF3E8; color: #A99580; font-size: 9px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: 1; font-family: inherit; }
+
+  .board-area { position: relative; margin: 10px auto 8px; background: var(--panel); border: 1.5px solid rgba(228,209,184,.75); border-radius: 18px; padding: 6px; box-shadow: 0 5px 14px rgba(133,91,50,.08); }
+  .puzzle-box { position: relative; }
+  .groove { position: absolute; left: 0; top: 0; background: #EFE3D0; border-radius: 9px; box-shadow: inset 0 2px 4px rgba(133,91,50,.16); display: flex; align-items: center; justify-content: center; transition: transform .13s ease-out; pointer-events: none; }
+  .groove.groove-ready { pointer-events: auto; cursor: pointer; background: #E8D5BC; }
+  .groove-start { width: 88%; height: 64%; border-radius: 10px; background: linear-gradient(180deg,#FFA06B,#F47838); color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #D9632A, 0 4px 8px rgba(214,99,42,.25); letter-spacing: 1px; border: 1.5px solid rgba(255,255,255,.55); user-select: none; }
+  .tile { position: absolute; left: 0; top: 0; border-radius: 9px; overflow: hidden; box-shadow: 0 2px 0 rgba(130,92,52,.16); cursor: pointer; transition: transform .14s ease-out; will-change: transform; background: #F5E8D5; }
+  .tile img { position: absolute; max-width: none; pointer-events: none; user-select: none; display: block; -webkit-user-drag: none; }
+  .tile.bump { animation: nudge .22s ease; }
+  @keyframes nudge { 0%,100% { filter: none; } 50% { filter: brightness(1.1); } }
+  .badge { position: absolute; top: 4px; left: 4px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; background: rgba(255,252,245,.92); color: #7A5236; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(80,50,20,.16); pointer-events: none; }
+  .solved-cover { position: absolute; left: 6px; top: 6px; border-radius: 12px; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .3s ease; background: var(--panel); }
+  .solved-cover.show { opacity: 1; }
+  .solved-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .confetti { position: absolute; width: 6px; height: 11px; border-radius: 2px; pointer-events: none; z-index: 25; animation: fall .95s ease-out forwards; }
+  @keyframes fall { 0% { transform: translateY(-10px) rotate(0); opacity: 1; } 100% { transform: translateY(130px) rotate(220deg); opacity: 0; } }
+
+  /* 底部一行主按钮：块数分段 + 随机图片 + 随机打乱 */
+  .bottom-row { display: flex; align-items: center; gap: 7px; margin-top: 0; height: 42px; }
+  .seg-group { display: flex; align-items: center; background: #F3E8D8; border-radius: 12px; padding: 3px; height: 38px; width: 150px; flex-shrink: 0; gap: 2px; }
+  .seg-btn { flex: 1; height: 32px; border: 0; border-radius: 9px; background: transparent; color: #8C6D58; font-size: 12px; font-weight: 900; cursor: pointer; font-family: inherit; padding: 0; }
+  .seg-btn.on { background: #FFFDF9; color: #D86A35; box-shadow: 0 1px 4px rgba(140,95,45,.14); }
+  .main-btn { flex: 1; height: 42px; min-width: 0; border-radius: 13px; font-size: 12px; font-weight: 900; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; white-space: nowrap; border: 0; letter-spacing: .2px; }
+  .main-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .main-btn.pic { background: linear-gradient(180deg,#FFAE83,#FF9E6D); color: #fff; box-shadow: 0 3px 0 var(--peach-deep); }
+  .main-btn.shuffle { background: #E7F5EB; color: #39754C; box-shadow: 0 3px 0 #9FD1AE; border: 1px solid #C8E8D0; }
+  .main-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(120,70,30,.2); }
+
+  /* 小档 343×300 紧凑模式：仍是 1 顶行 + 大棋盘 + 1 底行 */
+  .pintu-card.compact { width: 343px; padding: 7px 10px 7px; }
+  .pintu-card.compact .status-top { height: 24px; gap: 4px; }
+  .pintu-card.compact .timer-steps { font-size: 11.5px; }
+  .pintu-card.compact .best-inline { font-size: 9px; }
+  .pintu-card.compact .st-left { gap: 5px; }
+  .pintu-card.compact .mini-chip { height: 19px; font-size: 8.5px; padding: 0 5px; }
+  .pintu-card.compact .icon-chip { width: 21px; height: 19px; border-radius: 7px; }
+  .pintu-card.compact .icon-chip svg { width: 12px; height: 12px; }
+  .pintu-card.compact .entry-tiny { width: 31px; height: 18px; font-size: 8.5px; margin-left: 2px; }
+  .pintu-card.compact .board-area { margin: 10px auto 5px; padding: 5px; border-radius: 15px; }
+  .pintu-card.compact .solved-cover { left: 5px; top: 5px; border-radius: 10px; }
+  .pintu-card.compact .groove, .pintu-card.compact .tile { border-radius: 7px; }
+  .pintu-card.compact .badge { min-width: 15px; height: 15px; font-size: 9px !important; top: 3px; left: 3px; border-radius: 8px; }
+  .pintu-card.compact .bottom-row { height: 38px; gap: 5px; }
+  .pintu-card.compact .seg-group { width: 134px; height: 32px; border-radius: 10px; padding: 2px; gap: 1px; }
+  .pintu-card.compact .seg-btn { height: 28px; font-size: 10.5px; border-radius: 8px; }
+  .pintu-card.compact .main-btn { height: 38px; font-size: 10.5px; border-radius: 11px; gap: 3px; box-shadow: 0 2px 0 rgba(227,124,78,.85); padding: 0 2px; }
+  .pintu-card.compact .main-btn.shuffle { box-shadow: 0 2px 0 #9FD1AE; }
+  .pintu-card.compact .main-btn svg { width: 12px; height: 12px; }
+
+  /* 通关简洁庆祝浮层（只盖棋盘区，底部核心键仍可直接点） */
+  .win-overlay { position: absolute; inset: 0; background: rgba(74,52,34,.2); border-radius: 16px; display: none; align-items: center; justify-content: center; z-index: 40; padding: 10px; }
+  .win-overlay.show { display: flex; }
+  .win-pop { background: rgba(255,253,248,.98); border: 1.5px solid #F3DFC3; border-radius: 18px; padding: 12px 11px 11px; width: 82%; max-width: 256px; box-shadow: 0 12px 28px rgba(70,45,20,.2); position: relative; text-align: center; animation: popIn .2s ease-out; }
+  .pintu-card.compact .win-pop { padding: 8px 8px 8px; border-radius: 14px; width: 92%; }
+  @keyframes popIn { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .win-close { position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #F7EFE4; color: #8C6D58; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .win-tag { display: inline-flex; align-items: center; background: linear-gradient(180deg,#FFE49E,#FFCF5C); color: #6B4600; font-size: 12px; font-weight: 900; padding: 3px 11px; border-radius: 99px; box-shadow: 0 2px 0 #E6AD33; margin-bottom: 4px; }
+  .win-tag.plain { background: #E6F5EA; color: #39754C; box-shadow: 0 2px 0 #A8D9B6; }
+  .win-sub { font-size: 10px; color: #8C6D58; font-weight: 700; margin-bottom: 7px; }
+  .win-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .win-stat { background: #FBF4E8; border-radius: 11px; padding: 5px 3px; }
+  .win-stat .lab { font-size: 9.5px; color: #9A7B63; font-weight: 700; }
+  .win-stat .val { font-size: 16px; font-weight: 900; color: var(--ink); margin: 1px 0; font-variant-numeric: tabular-nums; }
+  .win-stat .best { font-size: 9px; color: #8C6D58; font-weight: 700; min-height: 12px; }
+  .win-stat .best.new-best { color: #D86A35; font-weight: 900; }
+  .win-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .win-btn { height: 34px; border-radius: 10px; border: 0; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+  .pintu-card.compact .win-btn { height: 28px; font-size: 10.5px; }
+  .pintu-card.compact .win-stat .val { font-size: 13px; }
+  .pintu-card.compact .win-sub { display: none; }
+  .win-btn.same { background: #E7F5EB; color: #39754C; box-shadow: 0 2px 0 #9FD1AE; }
+  .win-btn.rand { background: linear-gradient(180deg,#FFAE83,#FF9E6D); color: #fff; box-shadow: 0 2px 0 var(--peach-deep); }
+
+  /* 弹层通用 */
+  .modal-mask { position: fixed; inset: 0; background: rgba(68,49,34,.44); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 18px; }
+  .modal-mask.show { display: flex; }
+  .orig-sheet { width: 348px; max-width: 100%; background: #FFFDF9; border-radius: 24px; padding: 14px; box-shadow: 0 20px 44px rgba(50,30,10,.28); }
+  .orig-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 15px; font-weight: 900; }
+  .x-btn { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #F7EFE4; color: #7A5A42; font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .orig-sheet > img { width: 100%; aspect-ratio: 1/1; border-radius: 16px; display: block; object-fit: cover; border: 2px solid #F3E4CE; }
+  .orig-note { text-align: center; font-size: 11.5px; color: #8C6D58; margin: 9px 0 10px; font-weight: 600; }
+  .orig-ok { width: 100%; height: 44px; border-radius: 13px; border: 0; background: linear-gradient(180deg,#FFAE83,#FF9E6D); box-shadow: 0 3px 0 var(--peach-deep); color: #fff; font-size: 14.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
+
+  .gallery-sheet { width: 352px; max-width: 100%; background: #FFFDF9; border-radius: 24px; padding: 16px 16px 18px; box-shadow: 0 20px 48px rgba(50,30,10,.3); }
+  .gallery-kicker { font-size: 11px; color: #9A7B63; font-weight: 700; letter-spacing: 1px; margin-bottom: 2px; }
+  .gallery-title { font-size: 20px; font-weight: 900; color: #4E3527; margin: 0; }
+  .gallery-hero { width: 100%; aspect-ratio: 1.18/1; object-fit: cover; border-radius: 16px; display: block; margin-top: 11px; border: 2px solid #F3E4CE; }
+  .gallery-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .gallery-pair img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 13px; display: block; border: 2px solid #F3E4CE; }
+  .gallery-quote { text-align: center; font-size: 13px; line-height: 1.65; color: #6E503B; margin: 13px 2px 6px; font-weight: 600; }
+  .gallery-sub { text-align: center; font-size: 11px; color: #A68B73; margin-bottom: 13px; }
+
+  /* 预览说明侧栏（在卡面之外） */
+  .side-info { flex: 1; max-width: 350px; padding-top: 6px; }
+  .side-info h1 { font-size: 23px; margin: 0 0 8px; color: var(--ink); }
+  .side-info p { font-size: 13px; color: #6E5644; line-height: 1.65; margin: 0 0 12px; }
+  .info-card { background: rgba(255,253,249,.86); border: 1px solid #ECDAC1; border-radius: 18px; padding: 12px 14px; margin-bottom: 11px; font-size: 12px; line-height: 1.65; color: #5B4636; }
+  .info-card b { color: #B85C2B; }
+  .sim-toggle { display: flex; gap: 8px; margin-top: 8px; }
+  .sim-toggle button { flex: 1; height: 34px; border-radius: 10px; border: 1.5px solid #E7D3B8; background: #FFFDF9; font-family: inherit; font-weight: 800; font-size: 11.5px; color: #7A5A42; cursor: pointer; }
+  .sim-toggle button.on { background: #FF9E6D; border-color: #FF9E6D; color: #fff; }
+
+  @media (max-width: 860px) {
+    .stage-wrap { flex-direction: column; align-items: center; padding: 10px 4px 26px; gap: 12px; }
+    .side-info { max-width: 400px; width: 100%; padding: 0 8px; order: 2; }
+    .side-info h1 { font-size: 17px; margin-bottom: 4px; }
+    .side-info p, .side-info .info-card { display: none; }
+    .side-info .sim-card { display: block; }
+  }
+  @media (max-width: 395px) {
+    .feed-shell { border-radius: 20px; padding: 8px 5px 10px; border-width: 1px; }
+    .host-bar { padding: 0 6px 6px; }
+  }
+</style>
+</head>
+<body>
+<div id="asset-pool" style="display:none" aria-hidden="true">
+    <img id="pet-src-1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CAIJbiw3JoIevRxH643c8TFXn2n" alt="橘猫柴犬野餐" />
+    <img id="pet-src-2" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TT6nbkQvzokpCAxDM6yczvX8noe" alt="白兔松鼠茶会" />
+    <img id="pet-src-3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L0cebElDRo8igUxHWapc8x43nIa" alt="萌宠海边沙堡" />
+    <img id="pet-src-4" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E6Cmbg5g4ou1dcx8U5IctoSGnbf" alt="柯基公园飞盘" />
+    <img id="pet-src-5" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OhGibXkmKoQwDRxM0OXcGXXYnzc" alt="猫咪冬日暖炉" />
+    <img id="pet-src-6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O8jnb18kXoWnZHxjgyjch9kyn3g" alt="小熊猫抱竹笋" />
+    <img id="pet-src-7" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PokUb1vE9olXnDxuPaRcxbmcngf" alt="柴犬樱花温泉" />
+    <img id="pet-src-8" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QhgNbEPMXojqc2x1YKVcacNMnre" alt="小兔胡萝卜农场" />
+    <img id="pet-src-9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ud9jbYbktohYMixaRZyciPIPnec" alt="橘猫甜品屋" />
+    <img id="pet-src-10" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NDxMbLv1yoMZTRxF4BRcvDZ1nAe" alt="刺猬摘苹果" />
+    <img id="pet-src-11" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C3DUbDpZVoNeQIx3tyLcOGOWnfc" alt="仓鼠囤瓜子" />
+    <img id="pet-src-12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XaijbXJa4oLl3UxKFLhcHjqLnye" alt="小鹿雨后彩虹" />
+</div>
+
+<div class="stage-wrap">
+  <div class="feed-shell" id="feed-shell">
+    <div class="host-bar">
+      <div class="host-title"><span class="host-avatar">萌</span>萌宠滑块拼图</div>
+      <span class="host-pill">抖音兴趣卡预览</span>
+    </div>
+
+    <div class="pintu-card" id="pintu-card">
+      <div class="status-top">
+        <div class="st-left">
+          <span class="timer-steps"><span class="t" id="hud-time">0.0s</span><span class="sep">·</span><span id="hud-moves">0步</span></span>
+          <span class="best-inline" id="hud-best">最快 -- · 最少 --</span>
+        </div>
+        <div class="st-right">
+          <button type="button" class="icon-chip" id="btn-orig" aria-label="看原图" title="看原图">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-9 10"/></svg>
+          </button>
+          <button type="button" class="mini-chip" id="btn-badge" aria-pressed="true">角标</button>
+          <button type="button" class="entry-tiny" id="btn-entry" aria-label="萌宠画廊" title="萌宠画廊">画廊</button>
+        </div>
+      </div>
+
+      <div class="board-area" id="board-area">
+        <div class="puzzle-box" id="puzzle-box">
+          <div class="groove" id="groove"></div>
+        </div>
+        <div class="solved-cover" id="solved-cover"><img id="solved-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CAIJbiw3JoIevRxH643c8TFXn2n" alt="完整萌宠插画" /></div>
+        <div class="win-overlay" id="win-overlay">
+          <div class="win-pop">
+            <button type="button" class="win-close" id="btn-close-win" aria-label="关闭">×</button>
+            <div class="win-tag" id="win-tag">新纪录！</div>
+            <div class="win-sub" id="win-sub">3×3 · 拼好啦</div>
+            <div class="win-stats">
+              <div class="win-stat">
+                <div class="lab">用时</div>
+                <div class="val" id="win-time">12.3s</div>
+                <div class="best" id="win-best-t">最快 12.3s</div>
+              </div>
+              <div class="win-stat">
+                <div class="lab">步数</div>
+                <div class="val" id="win-moves">18步</div>
+                <div class="best" id="win-best-s">最少 18步</div>
+              </div>
+            </div>
+            <div class="win-btns">
+              <button type="button" class="win-btn same" id="btn-replay-same">再拼这幅</button>
+              <button type="button" class="win-btn rand" id="btn-win-rand">换张萌宠</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="seg-group" id="seg-row">
+          <button type="button" class="seg-btn" data-n="2">2×2</button>
+          <button type="button" class="seg-btn" data-n="3">3×3</button>
+          <button type="button" class="seg-btn" data-n="4">4×4</button>
+        </div>
+        <button type="button" class="main-btn pic" id="btn-random-pic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>随机图片
+        </button>
+        <button type="button" class="main-btn shuffle" id="btn-shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>随机打乱
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-info">
+    <h1>萌宠滑块拼图 · 单层速玩预览</h1>
+    <p>整张外层卡直接玩：无关卡、无需进落地页。点空格里的「开始」键立即开局破纪录。</p>
+    <div class="info-card">
+      <b>三个核心操作全在卡面</b><br>
+      · <b>随机图片</b>：12 张萌宠画随机换一张（不连着重复）并打乱。<br>
+      · <b>随机打乱</b>：不换图，当前图重新随机打乱（可解非完成态）。<br>
+      · <b>块数切换</b>：2×2 / 3×3 / 4×4 分段切换立即按新规格打乱。<br>
+      角标默认开可一键关；最快时间与最少步按块数档位独立记录。<br>
+      <span style="color:#AD947F">开局：空位凹槽里放「开始」键，点一下露出凹槽、从 0.0s 起表，全程无暂停直到通关。</span>
+    </div>
+    <div class="info-card">
+      <b>隐蔽内层入口演示</b><br>
+      右上角低饱和「<b>画廊</b>」小胶囊是卡内唯一落地页入口（点击弹出模拟内层「萌宠画廊」兜底页，关掉后棋盘、步数、计时完全不变）。日常拼图完全碰不到它。
+    </div>
+    <div class="info-card sim-card">
+      <b>预览卡槽切换（仅模拟器外按钮）</b>
+      <div class="sim-toggle">
+        <button type="button" id="sim-std" class="on">标准卡 370×442</button>
+        <button type="button" id="sim-small">小档卡 343×300</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="orig-modal">
+  <div class="orig-sheet">
+    <div class="orig-head"><span id="orig-title">原图参考</span><button type="button" class="x-btn" id="btn-close-orig" aria-label="关闭">×</button></div>
+    <img id="orig-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CAIJbiw3JoIevRxH643c8TFXn2n" alt="原图参考" />
+    <div class="orig-note">对照原图位置接着拼，看原图时计时照常走、不暂停</div>
+    <button type="button" class="orig-ok" id="btn-orig-ok">看清楚啦，继续拼</button>
+  </div>
+</div>
+
+<div class="modal-mask" id="gallery-modal">
+  <div class="gallery-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div><div class="gallery-kicker">MOE PET ALBUM</div><h3 class="gallery-title">萌宠画廊</h3></div>
+      <button type="button" class="x-btn" id="btn-close-gallery" aria-label="返回卡片">×</button>
+    </div>
+    <img class="gallery-hero" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XaijbXJa4oLl3UxKFLhcHjqLnye" alt="小鹿雨后彩虹" />
+    <div class="gallery-pair">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OhGibXkmKoQwDRxM0OXcGXXYnzc" alt="猫咪冬日暖炉" />
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E6Cmbg5g4ou1dcx8U5IctoSGnbf" alt="柯基公园飞盘" />
+    </div>
+    <div class="gallery-quote">把毛茸茸的小确幸收进画廊，<br/>愿每个平凡的日子，都有一场柔软的治愈。</div>
+    <div class="gallery-sub">回到卡片即可随时继续拼图速玩</div>
+    <button type="button" class="orig-ok" id="btn-gallery-back">返回卡片继续拼</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var POOL_NAMES = ["橘猫柴犬野餐", "白兔松鼠茶会", "萌宠海边沙堡", "柯基公园飞盘", "猫咪冬日暖炉", "小熊猫抱竹笋", "柴犬樱花温泉", "小兔胡萝卜农场", "橘猫甜品屋", "刺猬摘苹果", "仓鼠囤瓜子", "小鹿雨后彩虹"];
+  var POOL_URLS = Array.prototype.slice.call(document.querySelectorAll('#asset-pool img')).map(function (el) { return el.src; });
+  var TIERS = [2, 3, 4];
+  var LS_BADGE = 'pintu2:v1:badges';
+  var LS_BEST = 'pintu2:v1:best';
+  var LS_SESSION = 'pintu2:v1:session';
+
+  var cardEl = document.getElementById('pintu-card');
+  var boxEl = document.getElementById('board-area');
+  var boxInner = document.getElementById('puzzle-box');
+  var grooveEl = document.getElementById('groove');
+  var coverEl = document.getElementById('solved-cover');
+  var solvedImg = document.getElementById('solved-img');
+  var winOverlay = document.getElementById('win-overlay');
+  var origModal = document.getElementById('orig-modal');
+  var galleryModal = document.getElementById('gallery-modal');
+  var hudTime = document.getElementById('hud-time');
+  var hudMoves = document.getElementById('hud-moves');
+  var hudBest = document.getElementById('hud-best');
+  var badgeBtn = document.getElementById('btn-badge');
+
+  var geo = { gridSize: 300, gap: 5, pitch: 96, step: 101, tileR: 9 };
+  var S = {
+    picIdx: 0, lastPicIdx: -1, n: 3, board: [], initialBoard: [],
+    moves: 0, elapsedMs: 0, started: false, won: false, lastPerf: 0,
+    badgeOn: true, best: { '2': { t: null, s: null }, '3': { t: null, s: null }, '4': { t: null, s: null } },
+    winOverlayOpen: false, origOpen: false, galleryOpen: false
+  };
+  var tileNodes = {};
+  var lastSavedBucket = -1;
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function isPerm(arr, n) {
+    if (!Array.isArray(arr) || arr.length !== n * n) return false;
+    var seen = {};
+    for (var i = 0; i < arr.length; i++) { var v = arr[i]; if (typeof v !== 'number' || v < 0 || v >= n * n || seen[v]) return false; seen[v] = true; }
+    return true;
+  }
+  function solvedArr(n) { var a = []; for (var i = 0; i < n * n; i++) a[i] = i; return a; }
+  function isSolved(b) { for (var i = 0; i < b.length; i++) if (b[i] !== i) return false; return true; }
+  function manhattan(b, n) {
+    var d = 0;
+    for (var i = 0; i < b.length; i++) { var v = b[i]; if (v === n * n - 1) continue; d += Math.abs(Math.floor(i / n) - Math.floor(v / n)) + Math.abs((i % n) - (v % n)); }
+    return d;
+  }
+
+  var bfs2 = (function () {
+    var dist = {}, start = solvedArr(2).join(',');
+    dist[start] = 0; var q = [solvedArr(2)];
+    while (q.length) {
+      var cur = q.shift(), cd = dist[cur.join(',')], bp = cur.indexOf(3);
+      var br = Math.floor(bp / 2), bc = bp % 2;
+      [[br-1,bc],[br+1,bc],[br,bc-1],[br,bc+1]].forEach(function (nr) {
+        var r = nr[0], c = nr[1]; if (r < 0 || r >= 2 || c < 0 || c >= 2) return;
+        var np = r * 2 + c, nb = cur.slice(); nb[bp] = nb[np]; nb[np] = 3;
+        var k = nb.join(','); if (!(k in dist)) { dist[k] = cd + 1; q.push(nb); }
+      });
+    }
+    return dist;
+  })();
+
+  function randomWalkShuffle(n) {
+    var minM = n === 3 ? 10 : 16; // 3×3 曼哈顿 ≥10，4×4 曼哈顿 ≥16（杜绝随机完只差几步）
+    var steps = n === 2 ? 8 : (n === 3 ? 90 : 130);
+    var fallback = null, fallbackScore = -1;
+    for (var attempt = 0; attempt < 50; attempt++) {
+      var b = solvedArr(n), bp = n * n - 1, prev = -1;
+      for (var s = 0; s < steps; s++) {
+        var r = Math.floor(bp / n), c = bp % n, opts = [];
+        [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(function (rc) {
+          if (rc[0] >= 0 && rc[0] < n && rc[1] >= 0 && rc[1] < n) { var p = rc[0] * n + rc[1]; if (p !== prev) opts.push(p); }
+        });
+        var np = opts[Math.floor(Math.random() * opts.length)];
+        b[bp] = b[np]; b[np] = n * n - 1; prev = bp; bp = np;
+      }
+      if (isSolved(b)) continue;
+      if (n === 2) {
+        var d2 = bfs2[b.join(',')];
+        if (d2 >= 3) return b;
+        if (d2 > fallbackScore) { fallbackScore = d2; fallback = b; }
+      } else {
+        var m = manhattan(b, n);
+        if (m >= minM) return b;
+        if (m > fallbackScore) { fallbackScore = m; fallback = b; }
+      }
+    }
+    return fallback || solvedArr(n);
+  }
+
+  function isTimerPaused() { return false; }
+  function curElapsed(now) {
+    var t = (typeof now === 'number' && isFinite(now)) ? now : performance.now();
+    if (S.started && !S.won && !isTimerPaused()) return S.elapsedMs + (t - S.lastPerf);
+    return S.elapsedMs;
+  }
+  function fmtSec(ms) { return (Math.max(0, ms) / 1000).toFixed(1) + 's'; }
+
+  function saveAll() {
+    S.elapsedMs = curElapsed();
+    S.lastPerf = performance.now();
+    safeSet(LS_BADGE, S.badgeOn ? '1' : '0');
+    safeSet(LS_BEST, JSON.stringify(S.best));
+    safeSet(LS_SESSION, JSON.stringify({
+      picIdx: S.picIdx, n: S.n, board: S.board.slice(), moves: S.moves,
+      elapsedMs: S.elapsedMs, started: S.started, won: S.won, lastPicIdx: S.lastPicIdx
+    }));
+  }
+
+  function restoreAll() {
+    S.badgeOn = safeGet(LS_BADGE) !== '0';
+    try {
+      var best = JSON.parse(safeGet(LS_BEST) || 'null');
+      if (best && typeof best === 'object') {
+        TIERS.forEach(function (n) {
+          var b = best[String(n)];
+          if (b && typeof b === 'object') {
+            S.best[String(n)] = {
+              t: (typeof b.t === 'number' && isFinite(b.t) && b.t >= 0) ? b.t : null,
+              s: (typeof b.s === 'number' && isFinite(b.s) && b.s > 0) ? b.s : null
+            };
+          }
+        });
+      }
+    } catch (e) {}
+    var okSession = false;
+    try {
+      var ss = JSON.parse(safeGet(LS_SESSION) || 'null');
+      if (ss && typeof ss.picIdx === 'number' && ss.picIdx >= 0 && ss.picIdx < POOL_URLS.length && TIERS.indexOf(ss.n) !== -1 && isPerm(ss.board, ss.n)) {
+        S.picIdx = ss.picIdx; S.n = ss.n; S.board = ss.board.slice(); S.initialBoard = ss.board.slice();
+        S.moves = (typeof ss.moves === 'number' && ss.moves >= 0) ? ss.moves : 0;
+        S.elapsedMs = (typeof ss.elapsedMs === 'number' && ss.elapsedMs >= 0) ? ss.elapsedMs : 0;
+        S.started = !!ss.started && !ss.won; S.won = !!ss.won;
+        S.lastPicIdx = (typeof ss.lastPicIdx === 'number') ? ss.lastPicIdx : ss.picIdx;
+        okSession = true;
+      }
+    } catch (e) {}
+    if (!okSession) {
+      S.picIdx = Math.floor(Math.random() * POOL_URLS.length); S.lastPicIdx = S.picIdx; S.n = 3;
+      S.board = randomWalkShuffle(3); S.initialBoard = S.board.slice();
+      S.moves = 0; S.elapsedMs = 0; S.started = false; S.won = false;
+    }
+    S.lastPerf = performance.now();
+  }
+
+  function computeGeo() {
+    var compact = cardEl.classList.contains('compact');
+    var padSide = compact ? 10 : 11;
+    var availW = cardEl.clientWidth - padSide * 2 - 3;
+    var targetOuter = compact ? 202 : 324;
+    // 窄屏时略微回缩棋盘以给状态行和底行留足空间，但底行宽度优先保证
+    var outer = Math.max(150, Math.min(availW, targetOuter));
+    outer = Math.floor(outer);
+    boxEl.style.width = outer + 'px';
+    boxEl.style.height = outer + 'px';
+    boxEl.style.marginTop = '10px';
+    var framePad = compact ? 5 : 6;
+    coverEl.style.width = (outer - framePad * 2) + 'px';
+    coverEl.style.height = (outer - framePad * 2) + 'px';
+    boxInner.style.width = '100%'; boxInner.style.height = '100%';
+    var actualGrid = boxInner.clientWidth;
+    var gap = compact ? (S.n === 3 ? 3.5 : 3) : (S.n === 4 ? 4 : 5);
+    var pitch = (actualGrid - gap * (S.n - 1)) / S.n;
+    geo = { gridSize: actualGrid, gap: gap, pitch: pitch, step: pitch + gap, tileR: compact ? 7 : 9 };
+  }
+
+  function positionTile(el, pos) {
+    var r = Math.floor(pos / S.n), c = pos % S.n;
+    el.style.width = geo.pitch.toFixed(2) + 'px';
+    el.style.height = geo.pitch.toFixed(2) + 'px';
+    el.style.borderRadius = geo.tileR + 'px';
+    el.style.transform = 'translate3d(' + (c * geo.step).toFixed(2) + 'px,' + (r * geo.step).toFixed(2) + 'px,0)';
+    var img = el.firstChild;
+    img.style.width = geo.gridSize + 'px'; img.style.height = geo.gridSize + 'px';
+    var gr = Math.floor(el._tileId / S.n), gc = el._tileId % S.n;
+    img.style.left = (-gc * geo.step).toFixed(2) + 'px';
+    img.style.top = (-gr * geo.step).toFixed(2) + 'px';
+  }
+
+  function renderBoard(rebuild) {
+    computeGeo();
+    if (rebuild) {
+      Object.keys(tileNodes).forEach(function (k) { tileNodes[k].remove(); });
+      tileNodes = {};
+      var url = POOL_URLS[S.picIdx];
+      for (var t = 0; t < S.n * S.n - 1; t++) {
+        var d = document.createElement('div');
+        d.className = 'tile'; d._tileId = t;
+        d.setAttribute('data-tile', String(t)); d.setAttribute('data-testid', 'tile-' + t);
+        var im = document.createElement('img');
+        im.src = url; im.alt = ''; im.draggable = false;
+        d.appendChild(im);
+        (function (el) { el.onclick = function (ev) { if (ev) ev.stopPropagation(); trySlide(el._tileId); }; })(d);
+        boxInner.appendChild(d);
+        tileNodes[t] = d;
+      }
+    }
+    boxInner.style.width = geo.gridSize + 'px'; boxInner.style.height = geo.gridSize + 'px';
+    var blankPos = S.board.indexOf(S.n * S.n - 1);
+    grooveEl.style.width = geo.pitch.toFixed(2) + 'px'; grooveEl.style.height = geo.pitch.toFixed(2) + 'px';
+    var gr = Math.floor(blankPos / S.n), gc = blankPos % S.n;
+    grooveEl.style.transform = 'translate3d(' + (gc * geo.step).toFixed(2) + 'px,' + (gr * geo.step).toFixed(2) + 'px,0)';
+    if (!S.started && !S.won) {
+      grooveEl.classList.add('groove-ready');
+      grooveEl.innerHTML = '<div class="groove-start" style="font-size:' + Math.max(10, Math.round(geo.pitch * 0.22)) + 'px">开始</div>';
+    } else {
+      grooveEl.classList.remove('groove-ready');
+      var ps = Math.max(12, Math.round(geo.pitch * 0.45));
+      grooveEl.innerHTML = '<svg width="' + ps + '" height="' + ps + '" viewBox="0 0 24 24" fill="#B79A7C" fill-opacity="0.48"><ellipse cx="12" cy="15.8" rx="5.3" ry="4.4"/><circle cx="5.5" cy="10.8" r="2.25"/><circle cx="9.7" cy="7.2" r="2.25"/><circle cx="14.3" cy="7.2" r="2.25"/><circle cx="18.5" cy="10.8" r="2.25"/></svg>';
+    }
+    grooveEl.style.borderRadius = geo.tileR + 'px';
+
+    for (var p = 0; p < S.board.length; p++) {
+      var tid = S.board[p];
+      if (tid === S.n * S.n - 1) continue;
+      var node = tileNodes[tid];
+      if (!node) continue;
+      positionTile(node, p);
+      var bEl = node.querySelector('.badge');
+      if (S.badgeOn && !bEl) { bEl = document.createElement('span'); bEl.className = 'badge'; bEl.textContent = String(tid + 1); node.appendChild(bEl); }
+      else if (!S.badgeOn && bEl) bEl.remove();
+      if (bEl) bEl.style.fontSize = S.n === 4 ? '10px' : '11px';
+    }
+    solvedImg.src = POOL_URLS[S.picIdx];
+    coverEl.classList.toggle('show', S.won);
+  }
+
+  function renderHUD() {
+    hudTime.textContent = fmtSec(curElapsed());
+    hudMoves.textContent = S.moves + '步';
+    var b = S.best[String(S.n)] || { t: null, s: null };
+    var tTxt = b.t == null ? '--' : fmtSec(b.t), sTxt = b.s == null ? '--' : (b.s + '步');
+    hudBest.textContent = (cardEl.classList.contains('compact') ? ('快 ' + tTxt + ' · 少 ' + sTxt) : ('最快 ' + tTxt + ' · 最少 ' + sTxt));
+    badgeBtn.textContent = S.badgeOn ? '角标开' : '角标关';
+    badgeBtn.classList.toggle('badge-off', !S.badgeOn);
+    badgeBtn.setAttribute('aria-pressed', S.badgeOn ? 'true' : 'false');
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (el) {
+      el.classList.toggle('on', Number(el.getAttribute('data-n')) === S.n);
+    });
+  }
+
+  function confettiBurst() {
+    var colors = ['#FF9E6D', '#87C79B', '#FFC53D', '#F27D98', '#7FB7D9'];
+    for (var i = 0; i < 16; i++) {
+      (function (idx) {
+        var c = document.createElement('i'); c.className = 'confetti';
+        c.style.background = colors[idx % colors.length];
+        c.style.left = (8 + (idx / 16) * 86) + '%'; c.style.top = (6 + (idx % 3) * 6) + 'px';
+        c.style.animationDelay = (idx % 5) * 35 + 'ms';
+        boxEl.appendChild(c);
+        setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 1300);
+      })(i);
+    }
+  }
+
+  function showWinOverlay(res) {
+    if (!S.won) return;
+    S.winOverlayOpen = true;
+    var tag = document.getElementById('win-tag'), isRec = res.newT || res.newS;
+    tag.textContent = isRec ? '新纪录！' : '拼好啦！';
+    tag.classList.toggle('plain', !isRec);
+    document.getElementById('win-sub').textContent = POOL_NAMES[S.picIdx] + ' · ' + S.n + '×' + S.n;
+    document.getElementById('win-time').textContent = fmtSec(res.finalMs);
+    document.getElementById('win-moves').textContent = S.moves + '步';
+    var bt = document.getElementById('win-best-t'), bs = document.getElementById('win-best-s');
+    bt.textContent = res.newT ? '新最快！' : '最快 ' + fmtSec(S.best[String(S.n)].t);
+    bt.classList.toggle('new-best', !!res.newT);
+    bs.textContent = res.newS ? '新最少！' : '最少 ' + S.best[String(S.n)].s + '步';
+    bs.classList.toggle('new-best', !!res.newS);
+    winOverlay.classList.add('show');
+  }
+  function closeWinOverlay() { S.winOverlayOpen = false; winOverlay.classList.remove('show'); }
+
+  function onWin() {
+    S.won = true; S.started = false;
+    var finalMs = S.elapsedMs + (isTimerPaused() ? 0 : (performance.now() - S.lastPerf));
+    S.elapsedMs = finalMs;
+    var key = String(S.n), b = S.best[key];
+    var newT = b.t == null || finalMs < b.t, newS = b.s == null || S.moves < b.s;
+    if (newT) b.t = Math.round(finalMs);
+    if (newS) b.s = S.moves;
+    saveAll(); renderHUD(); renderBoard(false);
+    confettiBurst();
+    setTimeout(function () { if (S.won) showWinOverlay({ newT: newT, newS: newS, finalMs: finalMs }); }, 800);
+  }
+
+  function trySlide(tileId) {
+    if (S.won || S.origOpen || S.galleryOpen) return false;
+    if (!S.started) {
+      var e0 = tileNodes[tileId];
+      if (e0) { e0.classList.remove('bump'); void e0.offsetWidth; e0.classList.add('bump'); }
+      return false;
+    }
+    var pos = S.board.indexOf(tileId); if (pos < 0) return false;
+    var blank = S.board.indexOf(S.n * S.n - 1);
+    var pr = Math.floor(pos / S.n), pc = pos % S.n, br = Math.floor(blank / S.n), bc = blank % S.n;
+    if (Math.abs(pr - br) + Math.abs(pc - bc) !== 1) {
+      var el = tileNodes[tileId];
+      if (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+      return false;
+    }
+    if (!S.started) { S.started = true; S.elapsedMs = 0; S.lastPerf = performance.now(); }
+    S.board[blank] = tileId; S.board[pos] = S.n * S.n - 1; S.moves += 1;
+    renderBoard(false); renderHUD();
+    if (isSolved(S.board)) onWin(); else saveAll();
+    return true;
+  }
+
+  function freshGame(keepPic) {
+    closeWinOverlay();
+    if (!keepPic) {
+      var next = S.picIdx;
+      if (POOL_URLS.length > 1) {
+        // 避免连续两次抽到同一张（与当前及上一次抽到的都不同，更耐刷）
+        while (next === S.picIdx || (next === S.lastPicIdx && POOL_URLS.length > 2)) next = Math.floor(Math.random() * POOL_URLS.length);
+      }
+      S.lastPicIdx = S.picIdx; S.picIdx = next;
+    }
+    S.board = randomWalkShuffle(S.n); S.initialBoard = S.board.slice();
+    S.moves = 0; S.elapsedMs = 0; S.started = false; S.won = false; S.lastPerf = performance.now();
+    saveAll(); renderBoard(true); renderHUD();
+  }
+
+  function setSize(n) { if (TIERS.indexOf(n) === -1) return; S.n = n; freshGame(true); }
+
+  function openOrig() {
+    S.origOpen = true;
+    document.getElementById('orig-img').src = POOL_URLS[S.picIdx];
+    document.getElementById('orig-title').textContent = '原图参考 · ' + POOL_NAMES[S.picIdx];
+    origModal.classList.add('show');
+  }
+  function closeOrig() { S.origOpen = false; origModal.classList.remove('show'); }
+  function openGallery() { freezeForPause(); S.galleryOpen = true; galleryModal.classList.add('show'); saveAll(); }
+  function closeGallery() { S.galleryOpen = false; S.lastPerf = performance.now(); galleryModal.classList.remove('show'); saveAll(); }
+  function freezeForPause() { S.elapsedMs = curElapsed(); S.lastPerf = performance.now(); }
+
+  function startGame() { if (S.started || S.won) return; S.started = true; S.elapsedMs = 0; S.lastPerf = performance.now(); renderBoard(false); renderHUD(); saveAll(); }
+  grooveEl.onclick = function (ev) { if (ev) ev.stopPropagation(); startGame(); };
+  badgeBtn.onclick = function () { S.badgeOn = !S.badgeOn; saveAll(); renderBoard(false); renderHUD(); };
+  document.getElementById('btn-orig').onclick = openOrig;
+  document.getElementById('btn-close-orig').onclick = closeOrig;
+  document.getElementById('btn-orig-ok').onclick = closeOrig;
+  origModal.onclick = function (e) { if (e.target === origModal) closeOrig(); };
+  document.getElementById('btn-entry').onclick = function (e) { if (e) e.stopPropagation(); openGallery(); };
+  document.getElementById('btn-close-gallery').onclick = closeGallery;
+  document.getElementById('btn-gallery-back').onclick = closeGallery;
+  galleryModal.onclick = function (e) { if (e.target === galleryModal) closeGallery(); };
+  document.getElementById('btn-random-pic').onclick = function () { freshGame(false); };
+  document.getElementById('btn-shuffle').onclick = function () { freshGame(true); };
+  document.getElementById('btn-replay-same').onclick = function () { freshGame(true); };
+  document.getElementById('btn-win-rand').onclick = function () { freshGame(false); };
+  document.getElementById('btn-close-win').onclick = function (e) { if (e) e.stopPropagation(); closeWinOverlay(); };
+  winOverlay.onclick = function (e) { if (e.target === winOverlay) closeWinOverlay(); };
+  Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (el) {
+    el.onclick = function (e) { if (e) e.stopPropagation(); setSize(Number(el.getAttribute('data-n'))); };
+  });
+
+  function applyCompact(compact) {
+    cardEl.classList.toggle('compact', compact);
+    document.getElementById('sim-std').classList.toggle('on', !compact);
+    document.getElementById('sim-small').classList.toggle('on', compact);
+    renderBoard(true); renderHUD();
+  }
+  document.getElementById('sim-std').onclick = function () { applyCompact(false); };
+  document.getElementById('sim-small').onclick = function () { applyCompact(true); };
+  window.addEventListener('resize', function () { renderBoard(false); });
+  document.addEventListener('visibilitychange', function () { freezeForPause(); saveAll(); });
+
+  setInterval(function () {
+    if (!S.won && S.started) {
+      var txt = fmtSec(curElapsed());
+      if (hudTime.textContent !== txt) hudTime.textContent = txt;
+      var bucket = Math.floor(curElapsed() / 1000);
+      if (bucket !== lastSavedBucket) { lastSavedBucket = bucket; saveAll(); }
+    }
+  }, 100);
+
+  restoreAll();
+  // 小屏窄于 355px 时默认用紧凑版布局以免顶部一行挤爆
+  if (cardEl.clientWidth < 355) cardEl.classList.add('compact');
+  renderBoard(true); renderHUD();
+
+  // 自动化测试接口
+  var bfs3 = null;
+  function ensureBfs3() {
+    if (bfs3) return bfs3;
+    function rank9(arr) {
+      var r = 0, fact = [1,1,2,6,24,120,720,5040,40320];
+      for (var i = 0; i < 9; i++) { var c = 0; for (var j = i + 1; j < 9; j++) if (arr[j] < arr[i]) c++; r += c * fact[8 - i]; }
+      return r;
+    }
+    var dist = new Int16Array(362880); dist.fill(-1);
+    var g = [0,1,2,3,4,5,6,7,8]; dist[rank9(g)] = 0;
+    var q = [g], head = 0;
+    while (head < q.length) {
+      var cur = q[head++], cd = dist[rank9(cur)], bp = cur.indexOf(8), br = Math.floor(bp / 3), bc = bp % 3;
+      var dirs = [[br-1,bc],[br+1,bc],[br,bc-1],[br,bc+1]];
+      for (var d = 0; d < 4; d++) {
+        var r = dirs[d][0], c = dirs[d][1]; if (r < 0 || r >= 3 || c < 0 || c >= 3) continue;
+        var np = r * 3 + c, nb = cur.slice(); nb[bp] = nb[np]; nb[np] = 8;
+        var ri = rank9(nb); if (dist[ri] === -1) { dist[ri] = cd + 1; q.push(nb); }
+      }
+    }
+    bfs3 = { dist: dist, rank: rank9 };
+    return bfs3;
+  }
+  window.__pintu = {
+    getState: function () {
+      return JSON.parse(JSON.stringify({ picIdx: S.picIdx, n: S.n, board: S.board, moves: S.moves, elapsedMs: curElapsed(), started: S.started, won: S.won, badgeOn: S.badgeOn, best: S.best, winOverlayOpen: S.winOverlayOpen, origOpen: S.origOpen, galleryOpen: S.galleryOpen }));
+    },
+    slideTile: function (id) { return trySlide(id); },
+    loadBoardForTest: function (n, picIdx, board) {
+      S.n = n; S.picIdx = picIdx || 0; S.board = board.slice(); S.initialBoard = board.slice();
+      S.moves = 0; S.elapsedMs = 0; S.started = false; S.won = false; S.lastPerf = performance.now();
+      closeWinOverlay(); closeOrig(); closeGallery();
+      saveAll(); renderBoard(true); renderHUD();
+    },
+    bfsSolveTiles: function (board) {
+      var b = ensureBfs3(), cur = board.slice(), seq = [], guard = 0;
+      while (!isSolved(cur) && guard < 100) {
+        guard++;
+        var pos = cur.indexOf(8), r = Math.floor(pos / 3), c = pos % 3, d = b.dist[b.rank(cur)], bestTile = -1;
+        var dirs = [[r-1,c],[r+1,c],[r,c-1],[r,c+1]];
+        for (var k = 0; k < 4; k++) {
+          var rr = dirs[k][0], cc = dirs[k][1]; if (rr < 0 || rr >= 3 || cc < 0 || cc >= 3) continue;
+          var np = rr * 3 + cc, nb = cur.slice(), mt = nb[np]; nb[pos] = mt; nb[np] = 8;
+          if (b.dist[b.rank(nb)] === d - 1) { bestTile = mt; break; }
+        }
+        if (bestTile < 0) break;
+        seq.push(bestTile);
+        var bp = cur.indexOf(bestTile); cur[pos] = bestTile; cur[bp] = 8;
+      }
+      return seq;
+    },
+    applyCompact: applyCompact,
+    metrics: function () {
+      var entryR = document.getElementById('btn-entry').getBoundingClientRect();
+      var boardR = boxEl.getBoundingClientRect();
+      return { cardH: cardEl.getBoundingClientRect().height, cardW: cardEl.getBoundingClientRect().width, boardW: boardR.width, boardH: boardR.height, boardTop: boardR.top, entryBottom: entryR.bottom, entryOpacity: getComputedStyle(document.getElementById('btn-entry')).opacity, entryDisplay: getComputedStyle(document.getElementById('btn-entry')).display };
+    }
+  };
+})();
+</script>
+</body>
+</html>
