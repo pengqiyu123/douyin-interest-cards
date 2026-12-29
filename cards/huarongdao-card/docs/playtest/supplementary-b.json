@@ -1,0 +1,70 @@
+{
+  "landing320": {
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/landing-320x568.png",
+    "rects": {
+      "#pc-board": {
+        "x": 34,
+        "y": 211.390625,
+        "width": 252,
+        "height": 315
+      },
+      "#pc-btn-hint": {
+        "x": 10,
+        "y": 580.390625,
+        "width": 96,
+        "height": 37
+      },
+      "#pc-btn-undo": {
+        "x": 112,
+        "y": 580.390625,
+        "width": 96,
+        "height": 37
+      },
+      "#pc-btn-restart": {
+        "x": 214,
+        "y": 580.390625,
+        "width": 96,
+        "height": 37
+      },
+      "#pc-hud-moves": {
+        "x": 19,
+        "y": 175.390625,
+        "width": 44.859375,
+        "height": 20
+      },
+      "#pc-btn-vibrate": {
+        "x": 239,
+        "y": 92,
+        "width": 71,
+        "height": 30
+      }
+    },
+    "allInHorizontalBounds": true,
+    "boardOverlapsBottomButtons": false,
+    "pass": true,
+    "scrolledShot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/landing-320x568-scrolled.png",
+    "bottomButtonsVisibleAfterScroll": true,
+    "note": "320×568 小屏首屏完整展示标题/HUD/棋盘且无横向溢出或遮挡；底部三键随页面纵向滚动进入可视区（非重叠遮挡）。"
+  },
+  "landingHint": {
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/landing-hint-state.png",
+    "hintBannerTextHas81": true,
+    "textSample": "经典华容道 · 横刀立马\n选关\n震动：开\n第 12 关\nL12 · 横刀立马\n最少 81 步\n步数 0\n最少 81 步\n最佳 —\n曹操\n魏\n关羽\n张\n飞\n赵\n云\n马\n超\n黄\n忠\n兵\n兵\n兵\n兵\n华容道口\n提示：移动此棋，走完剩 81 步\n提示：移动此棋，走完剩 81 步\n金色圆点就是下一步，点它滑牌！\n提示\n悔棋\n重开\n连滑一格只计一步 · 提示与悔棋不扣星"
+  },
+  "card": {
+    "shellShot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/card-375x812-shell.png",
+    "faceShot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/card-face.png",
+    "faceInteractShot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/card-face-interact.png",
+    "ctaClickOk": true,
+    "ctaOutcome": "confirmed",
+    "urlOrStateAfterCta": "{\"state\": \"ready\", \"match\": \"\", \"targetUrl\": \"\", \"documentUrl\": \"\", \"inspectedTargets\": 1, \"inspectedDocuments\": 6, \"widgetDocuments\": 3, \"landingDocuments\": 2, \"surfaceDocuments\": 1, \"inspectionErrors\": [], \"diagnostics\": {\"hostNeedsData\": false, \"scriptFailures\": [], \"blockingReason\": \"\", \"documentSelection\": {\"reason\": \"\", \"candidates\": [{\"pageTargetId\": \"EC09CF8E04953F44D539D59136DC50DE\", \"frameId\": \"CB0BDDC1E5CB0980B30C65F9E1927443\", \"renderedRoute\": \"pages/index/index\", \"frameVisible\": true}]}}, \"pageTargets\": [{\"targetId\": \"EC09CF8E04953F44D539D59136DC50DE\", \"url\": \"https://aihub.douyin.com/ability/feed-card/preview?cid=conv_4ad636a8-29c5-40b1-8dae-49363ecf8cf1_ext&need_cal_color=1&preview_scene=post&scale=1&show_qr_code=0&t=1798538881053\", \"type\": \"page\"}]}",
+    "navigatedInSandbox": false,
+    "sandboxCapabilityNote": "CTA（#btn-enter / 进入完整关卡）点击已真实派发：receipt ok=true、outcome=confirmed、错误控制台 0。沙箱页面仍停留在 feed-card 预览壳（宿主 navigateToMiniProgram 跳转在 web_simulator 能力边界为 unknown），未在沙箱观测到跳转不等于未绑定。",
+    "errorConsoleCount": 0,
+    "ctaExitCode": 0,
+    "pageUrlsAfterCta": [
+      "https://aihub.douyin.com/ability/feed-card/preview?cid=conv_4ad636a8-29c5-40b1-8dae-49363ecf8cf1_ext&need_cal_color=1&preview_scene=post&scale=1&show_qr_code=0&t=1798538881053"
+    ]
+  },
+  "pass": true
+}

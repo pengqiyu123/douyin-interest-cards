@@ -1,0 +1,239 @@
+[
+  {
+    "level": 1,
+    "expectedMinSteps": 13,
+    "realHudMoves": 13,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 18,
+    "batchesOkFirstPass": 2,
+    "recovers": 0,
+    "sec": 35.55,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-01-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 2,
+    "expectedMinSteps": 32,
+    "realHudMoves": 32,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 49,
+    "batchesOkFirstPass": 5,
+    "recovers": 0,
+    "sec": 92.57,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-02-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 3,
+    "expectedMinSteps": 32,
+    "realHudMoves": 32,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 49,
+    "batchesOkFirstPass": 3,
+    "recovers": 2,
+    "sec": 133.25,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-03-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 4,
+    "expectedMinSteps": 34,
+    "realHudMoves": 34,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 51,
+    "batchesOkFirstPass": 2,
+    "recovers": 5,
+    "sec": 181.1,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-04-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 5,
+    "expectedMinSteps": 39,
+    "realHudMoves": 39,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 52,
+    "batchesOkFirstPass": 5,
+    "recovers": 0,
+    "sec": 89.51,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-05-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 6,
+    "expectedMinSteps": 47,
+    "realHudMoves": 47,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 64,
+    "batchesOkFirstPass": 6,
+    "recovers": 0,
+    "sec": 184.2,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-06-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 7,
+    "expectedMinSteps": 56,
+    "realHudMoves": 56,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 82,
+    "batchesOkFirstPass": 10,
+    "recovers": 0,
+    "sec": 288.62,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-07-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 8,
+    "expectedMinSteps": 60,
+    "realHudMoves": 60,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 91,
+    "sec": 270.18,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-08-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "note": "re-verified after transient read-text null",
+    "pass": true
+  },
+  {
+    "level": 9,
+    "expectedMinSteps": 62,
+    "realHudMoves": 62,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 85,
+    "batchesOkFirstPass": 8,
+    "recovers": 0,
+    "sec": 228.67,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-09-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 10,
+    "expectedMinSteps": 70,
+    "realHudMoves": 70,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 106,
+    "batchesOkFirstPass": 10,
+    "recovers": 1,
+    "sec": 313.27,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-10-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 11,
+    "expectedMinSteps": 72,
+    "realHudMoves": 72,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 109,
+    "batchesOkFirstPass": 10,
+    "recovers": 0,
+    "sec": 274.13,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-11-win.png",
+    "winButtonHeightsPx": {
+      "next": 45,
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  },
+  {
+    "level": 12,
+    "expectedMinSteps": 81,
+    "realHudMoves": 81,
+    "winText": true,
+    "threeStar": true,
+    "totalClicks": 124,
+    "batchesOkFirstPass": 12,
+    "recovers": 2,
+    "sec": 383.49,
+    "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/level-12-win.png",
+    "winButtonHeightsPx": {
+      "again": 45,
+      "close-win": 45
+    },
+    "errorConsoleCount": 0,
+    "errorLogsSample": [],
+    "pass": true
+  }
+]

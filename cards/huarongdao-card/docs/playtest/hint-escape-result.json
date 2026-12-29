@@ -1,0 +1,13 @@
+{
+  "wanderMoves": 5,
+  "wanderDist": 80,
+  "escapeHintMoves": 80,
+  "banner80Verified": true,
+  "finalMoves": 85,
+  "win": true,
+  "expectedFinalMoves": 85,
+  "sec": 94.85,
+  "screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/l12-wander-hint-escape-win.png",
+  "errorConsoleCount": 0,
+  "pass": true
+}

@@ -1,0 +1,47 @@
+{
+  "undo": {
+    "beforeStartMoves": 0,
+    "emptyUndoMoves": 0,
+    "movesAfter3Steps": 3,
+    "movesAfterEachUndo": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  "persistence": {
+    "vibrateBefore": "震动：开",
+    "autoOpenLevelAfterReload": 11,
+    "l5ReachableAfterReload": true,
+    "l5Best39Shown": true,
+    "l11ReachableAfterReload": true,
+    "l11Best72Shown": true,
+    "levelsModalScreenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/levels-modal-after-reload.png",
+    "l5Screenshot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/persist-l5-best-after-reload.png",
+    "pass": true
+  },
+  "reset": {
+    "cancelKeptProgress": true,
+    "afterConfirmLevel": 1,
+    "afterConfirmMoves": 0,
+    "vibrateOffSetBeforeReset": true,
+    "vibrateOffAfterReset": true,
+    "resetButtonsHeightPx": {
+      "confirm-reset": 45,
+      "cancel-reset": 45
+    },
+    "modalShotBeforeCancel": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/reset-double-confirm.png",
+    "l5LockedAfterReset": true,
+    "l12DirectAfterReset": true,
+    "l12Shot": "/home/user/Doubao/projects/huarongdao-card/docs/playtest/l12-direct-after-reset.png",
+    "vibrateRestoredOn": true,
+    "pass": true,
+    "vibrateOffSurvivesCloseOpen": true,
+    "vibrateOnSurvivesReloadAfterRestore": true
+  },
+  "errorConsoleCount": 0,
+  "errorLogs": [],
+  "pass": true
+}
