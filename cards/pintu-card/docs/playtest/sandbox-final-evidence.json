@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "batch1_all_steps_ok": "PASS",
+    "record_after_reload_n2": "PASS",
+    "record_after_reload_n3": "PASS",
+    "record_after_reload_n4": "PASS",
+    "record_after_reload_n5": "PASS",
+    "badge_off_state": "PASS",
+    "badge_on_restored_24_on_5x5": "PASS",
+    "landing_run_steps_ok": "PASS",
+    "landing_title_and_3_pets_rendered": "PASS",
+    "landing_zero_forbidden_words": "PASS",
+    "console_zero_errors_both": "PASS"
+  },
+  "measurements": {
+    "records_after_reload": {
+      "2": "最快 20.2s · 最少 6步",
+      "3": "最快 36.6s · 最少 26步",
+      "4": "最快 70.8s · 最少 46步",
+      "5": "最快 174.9s · 最少 96步"
+    },
+    "gallery_entry_click_observation": {
+      "actOk": true,
+      "landingDocAppearedInPreview": false,
+      "docHeads": [
+        [
+          "pages/index/index",
+          "2×2\n3×3\n4×4\n5×5\n画廊\n0.0s\n0步\n最快 174.9s · 最少 96步\n角标开\n开始\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n随机图片"
+        ]
+      ]
+    },
+    "landing_selector_counts": [
+      [
+        ".taro-img",
+        0
+      ],
+      [
+        "taro-image",
+        0
+      ],
+      [
+        "img",
+        0
+      ]
+    ],
+    "landing_large_square_nodes": [],
+    "console_card_error_data": {
+      "ok": true,
+      "agentBrowser": "0.41.1",
+      "collector": {
+        "armedAt": 1798549653941,
+        "alreadyArmed": true,
+        "dropped": 0
+      },
+      "logs": [],
+      "logsTruncated": false
+    },
+    "console_landing_error_data": {
+      "ok": true,
+      "agentBrowser": "0.41.1",
+      "collector": {
+        "armedAt": 1798552076392,
+        "alreadyArmed": false,
+        "dropped": 0,
+        "note": "armed just now; startup output is missing — run preview-console --reload to reload the landing page with the buffer installed"
+      },
+      "logs": [],
+      "logsTruncated": false,
+      "recoveredFromHost": 2
+    }
+  }
+}

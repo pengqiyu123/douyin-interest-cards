@@ -1,0 +1,219 @@
+{
+  "calib-343x436-3x3": {
+    "viewport": "343x436",
+    "n": 3,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 306,
+    "minTileSidePx": 102,
+    "boardBottomToBottomBarGapPx": 5.36,
+    "rootHeightPx": 436,
+    "startBtnSizePx": [
+      91,
+      74
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  },
+  "calib-343x436-5x5": {
+    "viewport": "343x436",
+    "n": 5,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 306,
+    "minTileSidePx": 61.19,
+    "boardBottomToBottomBarGapPx": 5.36,
+    "rootHeightPx": 436,
+    "startBtnSizePx": [
+      55,
+      44
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  },
+  "small-343x300-5x5": {
+    "viewport": "343x300",
+    "n": 5,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 189,
+    "minTileSidePx": 37.8,
+    "boardBottomToBottomBarGapPx": 3.7,
+    "rootHeightPx": 300,
+    "startBtnSizePx": [
+      33.00001525878906,
+      26
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  },
+  "small-343x300-ready-start-groove-check": {
+    "viewport": "343x300",
+    "n": 5,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 189,
+    "minTileSidePx": 37.8,
+    "boardBottomToBottomBarGapPx": 3.7,
+    "rootHeightPx": 300,
+    "startBtnSizePx": [
+      33.00001525878906,
+      26
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  },
+  "std-370x433-5x5": {
+    "viewport": "370x433",
+    "n": 5,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 303,
+    "minTileSidePx": 60.59,
+    "boardBottomToBottomBarGapPx": 5.42,
+    "rootHeightPx": 433,
+    "startBtnSizePx": [
+      54,
+      44
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  },
+  "std-370x442-5x5": {
+    "viewport": "370x442",
+    "n": 5,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 311,
+    "minTileSidePx": 62.19,
+    "boardBottomToBottomBarGapPx": 5.73,
+    "rootHeightPx": 442,
+    "startBtnSizePx": [
+      56,
+      45
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  },
+  "std-370x433-3x3": {
+    "viewport": "370x433",
+    "n": 3,
+    "passed": true,
+    "checks": {
+      "rootWithinViewportHeight": true,
+      "noRootVerticalOverflow": true,
+      "allTilesInGrid": true,
+      "noTileOverlap": true,
+      "boardAboveBottomBar": true,
+      "boardBelowStats": true,
+      "bottomBarInsideRoot": true,
+      "topRowNoOverlapAndGalleryClear": true,
+      "startButtonInsideBoard": true,
+      "startTextFitsButton": true,
+      "noTextEllipsisOverflow": true
+    },
+    "boardPx": 303,
+    "minTileSidePx": 101,
+    "boardBottomToBottomBarGapPx": 5.42,
+    "rootHeightPx": 433,
+    "startBtnSizePx": [
+      90,
+      73
+    ],
+    "recordTextClientVsScroll": [
+      105,
+      105
+    ],
+    "textOverflows": []
+  }
+}
