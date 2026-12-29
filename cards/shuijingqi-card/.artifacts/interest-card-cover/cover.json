@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "generator": "agent-tool",
+  "width": 1080,
+  "height": 1920,
+  "sha256": "10f7e9c43230c51012835b97aefb84e3207a11fe508f7580fa1681482daab303",
+  "review": "红虚线内完整包含金色大标题「水井棋」、改后的描金徽标「围线棋」、发光棋盘对局主体与唯一金色胶囊按钮「开始闯关」，文字清晰无乱码；上下延展为青墨绿金粒子氛围，过渡自然无接缝，无手机边框与水印。",
+  "sourceMetrics": {
+    "width": 1536,
+    "height": 2730,
+    "aspectRatio": 0.5626,
+    "croppedAxis": "none",
+    "cropRatio": 0,
+    "targetAspect": "9:16"
+  },
+  "savedAt": "2026-12-28T12:49:26.009Z"
+}
