@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "generator": "agent-tool",
+  "width": 1080,
+  "height": 1920,
+  "sha256": "f9c0ef72ad8d8f95638b8db2898ad173102066c023e78a0dd4928c61839752f9",
+  "review": "已实看 candidate_grid.png：主标题「经典华容道」完整落入绿框与 y=240..1680 红虚线安全区，清晰无乱码/重影/错别字；棋盘核心主体居中清晰；青胶囊参考区仅有 1 个金色高对比主按钮「破阵闯关」，无重复双按钮与手机边框；上下木色背景延展自然无接缝无水印。",
+  "sourceMetrics": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": 0.5625,
+    "croppedAxis": "none",
+    "cropRatio": 0,
+    "targetAspect": "9:16"
+  },
+  "savedAt": "2026-12-29T08:03:42.639Z"
+}
