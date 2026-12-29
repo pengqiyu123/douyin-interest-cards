@@ -83,6 +83,7 @@ Header 内 Tag：无。顶行仅放真实块数切换胶囊与右上角「画廊
 MicroApp（萌宠画廊兜底落地页）
 风格：与卡面同源的暖奶油插画风（`bg-orange-50` 连续页面背景、白底 `rounded-3xl` 卡片、蜜桃/琥珀软胶囊点缀、深石色正文），干净温馨、纯画廊无玩法。
 页面结构：根 `flex min-h-screen flex-col` → `<CustomNavSpace />`（`navigationStyle: 'custom'`，`navigationBarTextStyle: 'black'`）→ 小胶囊标签与「萌宠画廊」标题及简介 → 3 张插画卡（PET_01 橘猫柴犬野餐、PET_03 萌宠海边沙堡、PET_07 柴犬樱花温泉，方形 `Image` + 标题 + 温馨短句）→ 底部浅杏色卡面玩法小锦囊卡片。不配置 `tabBar`，无自绘底部页面切换导航。
+色彩、字体角色：背景浅橙奶油，卡片纯白，标题 `text-2xl font-bold text-stone-800` / `text-base font-semibold`，正文 `text-sm leading-6 text-stone-600` 与 `text-stone-500`。图片加载失败时显示同色暖杏兜底块与插画名短句，绝不出现「测试/占位/随便/未完工」字样。画廊页不读写卡面本地存储、不承载拼图操作。
 状态与导航：仅图片加载成功/失败兜底两种显示状态；返回宿主由小程序原生返回/胶囊能力承接，卡内「画廊」胶囊进入，宿主底部 Button 与 `ContentInfoList` 亦指向该页。
 首屏背景关系：导航避让区 `<CustomNavSpace />`、标题区与首屏插画卡直接共享同一浅奶油色根背景，不另建割裂的异色头部容器。
 与兴趣卡共享的主题和组件：共享 12 张图池中的同批平台图床插画 URL、蜜桃橘与奶油色温、圆角语言；卡面唯一跳转入口与宿主入口均落到本页。
