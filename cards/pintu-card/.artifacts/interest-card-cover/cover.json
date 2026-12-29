@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "generator": "agent-tool",
+  "width": 1080,
+  "height": 1920,
+  "sha256": "e1efc4a9986e54934e69ea7d71331209932ea0fcda75a36f38421558afc3df9f",
+  "review": "已亲自打开 v2 candidate_grid.png 目检：主标题「萌宠滑块拼图」完整位于绿框与红虚线 y=240..1680 内、无乱码错字重影；副标题「随机图片 · 自由块数」清晰；核心主体为真实萌宠橘猫柴犬 3×3 滑块拼图与凹槽蜜桃橘「开始」键，四角萌宠小卡展示随机图池；底部唯一蜜桃橘胶囊按钮「开始拼图」与青色参考区对齐且无重复双按钮、无手机边框、无水印、上下奶油背景自然过渡。",
+  "sourceMetrics": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": 0.5625,
+    "croppedAxis": "none",
+    "cropRatio": 0,
+    "targetAspect": "9:16"
+  },
+  "savedAt": "2026-12-29T13:54:00.190Z"
+}
