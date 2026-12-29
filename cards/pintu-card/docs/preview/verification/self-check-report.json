@@ -1,0 +1,155 @@
+{
+  "bfsCheck": {
+    "maxDepth": 31,
+    "minDepth": 0,
+    "nonEmptyBuckets": 32,
+    "randomStatesChecked": 510,
+    "allOptimalDecrease": true,
+    "allAdjacent": true,
+    "d0solved": 0
+  },
+  "levels": [
+    {
+      "level": 1,
+      "size": 3,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": 5,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 2,
+      "size": 3,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": 10,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 3,
+      "size": 3,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": 15,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 4,
+      "size": 3,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": 20,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 5,
+      "size": 3,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": 25,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 6,
+      "size": 3,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": 30,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 7,
+      "size": 4,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": null,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 8,
+      "size": 4,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": null,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 9,
+      "size": 4,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": null,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 10,
+      "size": 4,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": null,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 11,
+      "size": 4,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": null,
+      "nonAdjacentClickKeptMoves": true
+    },
+    {
+      "level": 12,
+      "size": 4,
+      "moves0": 0,
+      "solvable": true,
+      "bfsExactDist": null,
+      "nonAdjacentClickKeptMoves": true
+    }
+  ],
+  "hint3Shown": true,
+  "origModalVisible": true,
+  "realClickPlaythrough3x3": {
+    "startBfsDist": 7,
+    "uiClicksToSolve": 7,
+    "win": true,
+    "solved": true,
+    "completeArtVisible": true,
+    "winCardVisible": true
+  },
+  "undoTest": {
+    "movesAfter3": 3,
+    "movesAfter3Undo": 0,
+    "backToInitial": true
+  },
+  "emptyUndoMoves": 0,
+  "emptyUndoButtonDisabled": true,
+  "badgeToggle": {
+    "afterOff": "none",
+    "afterOn": "block"
+  },
+  "hint4Random300": {
+    "checked300": true,
+    "adjOk": true,
+    "kinds": {
+      "heuristic-ida": 265,
+      "direct-home": 35
+    }
+  },
+  "after8HintFollowMoves": 8,
+  "dragTestMovesAfterOneDrag": 0,
+  "smallScreen": {
+    "scrollWidth3": 320,
+    "scrollWidth4": 320
+  },
+  "imagesAllLoaded": true,
+  "failedImgs": [],
+  "consoleErrors": [],
+  "zeroErrors": true,
+  "dragTestDirectional": {
+    "m0": 0,
+    "m1": 1,
+    "undoBackTo": 0,
+    "pass": true
+  },
+  "extraPageErrors": []
+}
