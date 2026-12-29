@@ -1,0 +1,129 @@
+{
+  "universeStates": 51910,
+  "goalStatesInU": 5825,
+  "policyEntries": 46085,
+  "policyPackedChars": 645189,
+  "policyBuildMs": 2500.5,
+  "levels": [
+    {
+      "id": "L01",
+      "name": "小试牛刀",
+      "minSteps": 13,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 644,
+      "bfsElapsedMs": 23.6,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L02",
+      "name": "捷足先登",
+      "minSteps": 32,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 2030,
+      "bfsElapsedMs": 77.9,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L03",
+      "name": "兵分三路",
+      "minSteps": 32,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 2985,
+      "bfsElapsedMs": 122.1,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L04",
+      "name": "兵临曹营",
+      "minSteps": 34,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 2030,
+      "bfsElapsedMs": 86.3,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L05",
+      "name": "一路顺风",
+      "minSteps": 39,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 2090,
+      "bfsElapsedMs": 83.4,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L06",
+      "name": "雨声淅沥",
+      "minSteps": 47,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 2170,
+      "bfsElapsedMs": 86.3,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L07",
+      "name": "四面楚歌",
+      "minSteps": 56,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 13721,
+      "bfsElapsedMs": 599.7,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L08",
+      "name": "齐头并进",
+      "minSteps": 60,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 23599,
+      "bfsElapsedMs": 1090.9,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L09",
+      "name": "围而不歼",
+      "minSteps": 62,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 2170,
+      "bfsElapsedMs": 86.3,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L10",
+      "name": "指挥若定",
+      "minSteps": 70,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 22766,
+      "bfsElapsedMs": 1012.0,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L11",
+      "name": "将拥曹营",
+      "minSteps": 72,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 23631,
+      "bfsElapsedMs": 1055.6,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    },
+    {
+      "id": "L12",
+      "name": "横刀立马",
+      "minSteps": 81,
+      "fullReachableStates": 25955,
+      "bfsVisitedUntilGoal": 23960,
+      "bfsElapsedMs": 1090.4,
+      "policyRemainingStepsVerified": true,
+      "solutionReplayLegal": true
+    }
+  ]
+}
