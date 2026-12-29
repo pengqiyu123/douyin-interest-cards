@@ -1,0 +1,25 @@
+{
+  "AppID": "tt4e0838b5d04433a401",
+  "CardAppID": "ttae72d8cf303ed3d822",
+  "PlanName": "萌宠滑块拼图 - 核心内容投放计划",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/0a697e2a322f.png",
+  "BgMusicUrl": "https://p9-dy.byteimg.com/obj/592c0008939ecf3a46bc",
+  "Button": "开始拼图",
+  "RecommendReasonPrefix": "萌宠",
+  "RecommendReasonSuffix": "滑块拼图",
+  "PrimaryColor": "#7b511e",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=OEY5ODY5OTI0NzI4NzZqdm9vdXht&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}
