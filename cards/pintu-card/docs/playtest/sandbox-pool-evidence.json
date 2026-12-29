@@ -1,0 +1,142 @@
+{
+  "checks": {
+    "random_pic_never_repeats_current_or_prev": "PASS",
+    "all_12_pool_images_loaded_rendered_in_card_zero_fallback": "PASS",
+    "all_12_urls_http200_decodable_800x800": "PASS"
+  },
+  "measurements": {
+    "pool_random_sequence_ids": [
+      3,
+      4,
+      12,
+      9,
+      6,
+      2,
+      5,
+      8,
+      9,
+      3,
+      8,
+      1,
+      11,
+      10,
+      7
+    ],
+    "max_settle_retries_extra400ms": 1,
+    "pool_cv_stats": {
+      "maxBestDist": 365.9,
+      "minSecondMinusBest": 268.8,
+      "srcMinPairwiseDist": 583.0
+    },
+    "pool_urls_http_decode": [
+      {
+        "id": 1,
+        "name": "橘猫柴犬野餐",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/c108b2b91ce4.jpg",
+        "httpStatus": 200,
+        "bytes": 116514,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 2,
+        "name": "白兔松鼠茶会",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/815acec3baee.jpg",
+        "httpStatus": 200,
+        "bytes": 164173,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 3,
+        "name": "萌宠海边沙堡",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/2c68db5e2dd1.jpg",
+        "httpStatus": 200,
+        "bytes": 112887,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 4,
+        "name": "柯基公园飞盘",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/ae4f0d85d639.jpg",
+        "httpStatus": 200,
+        "bytes": 121085,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 5,
+        "name": "猫咪冬日暖炉",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/f2afa44410bc.jpg",
+        "httpStatus": 200,
+        "bytes": 153550,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 6,
+        "name": "小熊猫抱竹笋",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/d6a84e5217d7.jpg",
+        "httpStatus": 200,
+        "bytes": 139141,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 7,
+        "name": "柴犬樱花温泉",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/2002d18e2cd1.jpg",
+        "httpStatus": 200,
+        "bytes": 121613,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 8,
+        "name": "小兔胡萝卜农场",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/9c2660ecfa88.jpg",
+        "httpStatus": 200,
+        "bytes": 146802,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 9,
+        "name": "橘猫甜品屋",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/cf6705b76095.jpg",
+        "httpStatus": 200,
+        "bytes": 128306,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 10,
+        "name": "刺猬摘苹果",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/2b4aa1d44ac9.jpg",
+        "httpStatus": 200,
+        "bytes": 158796,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 11,
+        "name": "仓鼠囤瓜子",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/1378a0e6d444.jpg",
+        "httpStatus": 200,
+        "bytes": 119613,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      },
+      {
+        "id": 12,
+        "name": "小鹿雨后彩虹",
+        "url": "https://lf-aihub.douyinpic.com/obj/developer/card_7724577896995736362_ext/imagex-q75/0ec4f73efa75.jpg",
+        "httpStatus": 200,
+        "bytes": 167866,
+        "decodedWidth": 800,
+        "decodedHeight": 800
+      }
+    ]
+  }
+}

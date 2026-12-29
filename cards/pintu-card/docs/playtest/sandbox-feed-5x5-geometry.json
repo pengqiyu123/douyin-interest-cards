@@ -1,0 +1,18 @@
+{
+  "scene": "feed",
+  "root": {
+    "x": 0,
+    "y": 0,
+    "width": 343,
+    "height": 421
+  },
+  "grid": {
+    "x": 25.5,
+    "y": 73.578125,
+    "width": 292,
+    "height": 292
+  },
+  "boardBottomToBottomRowGapPx": 5.17,
+  "minTileSidePx": 58.4,
+  "fitsInsideRoot": true
+}
