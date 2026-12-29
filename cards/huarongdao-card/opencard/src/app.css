@@ -1,0 +1,92 @@
+page {
+  height: 100%;
+}
+
+:root {
+  font-size: 16px !important;
+
+  /* 根面板 */
+  --widget-bg: #2a1a10;
+  --widget-border: rgba(242, 200, 121, 0.38);
+  --widget-shadow: 0 14px 34px rgba(0, 0, 0, 0.46);
+
+  /* 文字 */
+  --text-primary: #f6ebd6;
+  --text-secondary: rgba(246, 235, 214, 0.74);
+  --text-tertiary: rgba(246, 235, 214, 0.58);
+  --text-quaternary: rgba(246, 235, 214, 0.36);
+  --text-disabled: rgba(246, 235, 214, 0.28);
+  --text-inverse: #3a2412;
+
+  /* 内部表面 */
+  --bg-primary: rgba(242, 200, 121, 0.16);
+  --bg-default: rgba(246, 235, 214, 0.08);
+  --bg-subtle: rgba(246, 235, 214, 0.05);
+
+  /* 分隔 */
+  --line-primary: rgba(242, 200, 121, 0.55);
+  --line-default: rgba(242, 200, 121, 0.22);
+  --line-subtle: rgba(246, 235, 214, 0.1);
+
+  /* 通用交互项 */
+  --item-bg: rgba(246, 235, 214, 0.1);
+  --item-border: rgba(242, 200, 121, 0.28);
+  --item-text: #f6ebd6;
+  --item-selected-bg: rgba(242, 200, 121, 0.22);
+  --item-selected-border: #f2c879;
+  --item-selected-text: #ffe9b8;
+
+  /* 结果区 */
+  --result-bg: rgba(18, 11, 7, 0.72);
+  --result-border: rgba(242, 200, 121, 0.55);
+
+  /* 主操作 */
+  --cta-bg: #f2c879;
+  --cta-fg: #3a2412;
+
+  /* 状态 */
+  --status-warning: #ffd27a;
+  --status-success: #35e0c8;
+  --status-info: #7fb2e5;
+  --status-error: #e0603f;
+  --status-success-bg: rgba(53, 224, 200, 0.18);
+  --status-success-border: rgba(53, 224, 200, 0.6);
+  --status-error-bg: rgba(224, 96, 63, 0.18);
+  --status-error-border: rgba(224, 96, 63, 0.6);
+
+  /* 棋盘 / 棋子业务变量 */
+  --wood-frame: linear-gradient(160deg, #5c3b23 0%, #3a2415 58%, #28170c 100%);
+  --wood-frame-border: #7a5230;
+  --board-inner: linear-gradient(180deg, #f1e3c4 0%, #e3cf9f 100%);
+  --cell-recess: #d8c193;
+  --cell-recess-shadow: inset 0 2px 5px rgba(74, 46, 28, 0.38);
+  --exit-dark: #120b07;
+  --exit-gold: #f2c879;
+  --cao-bg: linear-gradient(180deg, #cc4532, #9e2418);
+  --cao-border: #f2c879;
+  --cao-text: #ffe9b8;
+  --guan-bg: linear-gradient(180deg, #3e7e5d, #25533d);
+  --guan-border: #e3c084;
+  --guan-text: #f6e9c8;
+  --general-bg: linear-gradient(180deg, #9c6c3e, #71451e);
+  --general-border: #e3c084;
+  --general-text: #fbebc8;
+  --soldier-bg: linear-gradient(180deg, #e5c88f, #c79e5b);
+  --soldier-border: #8a5a2e;
+  --soldier-text: #3a2415;
+  --tile-edge-dark: rgba(43, 24, 10, 0.55);
+  --gold: #f2c879;
+  --gold-bright: #ffe3a6;
+  --win-gold: #ffd76a;
+  --bubble-bg: linear-gradient(180deg, #f8eed8, #eed9b4);
+  --bubble-border: rgba(160, 110, 50, 0.55);
+  --bubble-fg: #3a2412;
+
+  --space-sm: 0.25rem;
+  --space-lg: 0.5rem;
+  --space-xl: 0.75rem;
+  --space-2xl: 1rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 999px;
+}
